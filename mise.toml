@@ -1,0 +1,28 @@
+[tools]
+node = "24"
+
+[tasks.install]
+description = "Install npm dependencies"
+run = "npm install"
+sources = ["package.json", "package-lock.json"]
+outputs = ["node_modules/.package-lock.json"]
+
+[tasks.dev]
+description = "Start the dev server"
+depends = ["install"]
+run = "npm run dev"
+
+[tasks.check]
+description = "Type-check the project"
+depends = ["install"]
+run = "npm run check"
+
+[tasks.build]
+description = "Build the static site into build/"
+depends = ["install"]
+run = "npm run build"
+
+[tasks.preview]
+description = "Build, then serve the result locally"
+depends = ["build"]
+run = "npm run preview"
