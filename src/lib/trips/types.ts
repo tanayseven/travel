@@ -23,13 +23,26 @@ export interface Day {
 	stops: Stop[];
 }
 
+/** A day of a shorter plan, made from stops that are already in the trip. */
+export interface PlanDay extends Omit<Day, 'stops'> {
+	/** Stop ids in visiting order, each with its start time in this plan. */
+	stops: { id: string; time: string }[];
+}
+
 export interface Trip {
 	/** Used in the URL: /trips/<slug>/ */
 	slug: string;
 	name: string;
 	region: string;
 	description: string;
+	/** The full trip. */
 	days: Day[];
+	/**
+	 * Optional plans for people with less time. Each is a list of days: a number reuses that day
+	 * of the full trip (counted from 1), and a PlanDay regroups stops into a new day.
+	 * Give each plan a different length.
+	 */
+	shorterPlans?: (number | PlanDay)[][];
 	/** "Before you go" lists. */
 	essentials: { title: string; items: string[] }[];
 	note?: string;

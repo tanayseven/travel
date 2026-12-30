@@ -25,6 +25,8 @@ The matching npm scripts (`npm run dev` and so on) work too.
 
 The trip then appears on the home page and at `/trips/<slug>/`. Link to one day with `#day-2`, or to every day with `#all`.
 
+To offer shorter versions of a trip, add `shorterPlans`. Each plan reuses whole days or regroups existing stops with new times; `hampi.ts` has a 3-day and a 2-day example. Readers switch between them on the trip page, and `?days=2` links to one directly.
+
 ## Layout
 
 ```

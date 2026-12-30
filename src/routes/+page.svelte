@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { placedStops, trips } from '#lib/trips/index.ts';
+	import { placedStops, plansFor, trips } from '#lib/trips/index.ts';
 </script>
 
 <svelte:head>
@@ -23,7 +23,10 @@
 					<h2>{trip.name}</h2>
 					<span class="region">{trip.region}</span>
 					<p>{trip.description}</p>
-					<span class="count">{trip.days.length} days · {placedStops(trip).length} stops</span>
+					<span class="count">
+						{plansFor(trip).map((days) => days.length).join(' / ')} days ·
+						up to {placedStops(trip.days).length} stops
+					</span>
 				</a>
 			</li>
 		{:else}

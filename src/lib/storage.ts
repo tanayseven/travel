@@ -1,6 +1,7 @@
 import { SvelteSet } from 'svelte/reactivity';
 
 const key = (slug: string) => `visited:${slug}`;
+const lengthKey = (slug: string) => `length:${slug}`;
 
 /** Fills `visited` with the ticks saved in this browser. Storage can be blocked, so failures are ignored. */
 export function loadVisited(slug: string, visited: SvelteSet<string>) {
@@ -17,5 +18,22 @@ export function saveVisited(slug: string, visited: SvelteSet<string>) {
 		localStorage.setItem(key(slug), JSON.stringify([...visited]));
 	} catch {
 		// Ticks still work until the page is closed.
+	}
+}
+
+/** The trip length last chosen in this browser, in days. */
+export function loadLength(slug: string): number | undefined {
+	try {
+		return Number(localStorage.getItem(lengthKey(slug))) || undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+export function saveLength(slug: string, days: number) {
+	try {
+		localStorage.setItem(lengthKey(slug), String(days));
+	} catch {
+		// The choice is still in the URL.
 	}
 }

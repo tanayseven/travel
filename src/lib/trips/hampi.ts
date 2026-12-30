@@ -4,7 +4,7 @@ const hampi: Trip = {
 	slug: 'hampi',
 	name: 'Hampi',
 	region: 'Karnataka, India',
-	description: 'Four days across the Vijayanagara capital, one zone per day.',
+	description: 'The ruins of the Vijayanagara capital, zone by zone, in two to four days.',
 	days: [
 		{
 			title: 'Sacred Centre and Hampi Bazaar',
@@ -433,6 +433,30 @@ const hampi: Trip = {
 			]
 		}
 	],
+	shorterPlans: [
+		// Three days: everything except the north bank.
+		[1, 2, 3],
+		// Two days: the Sacred Centre, then the main sights of days 2 and 3. Vittala and the
+		// Zenana Enclosure share a same-day ticket, so they stay together.
+		[
+			1,
+			{
+				title: 'Matanga sunrise, Vittala and the Royal Centre',
+				summary: 'On foot to Vittala, then an auto · a long day · lunch before Lotus Mahal',
+				color: { light: '#d6127e', dark: '#ff5cad' },
+				stops: [
+					{ id: 'matanga-hill', time: '5:45 am' },
+					{ id: 'achyutaraya-temple-and-sule-bazaar', time: '7:45 am' },
+					{ id: 'kings-balance', time: '9:05 am' },
+					{ id: 'vittala-temple-and-the-stone-chariot', time: '9:20 am' },
+					{ id: 'lotus-mahal-and-elephant-stables', time: '1:00 pm' },
+					{ id: 'hazara-rama-temple', time: '2:25 pm' },
+					{ id: 'royal-enclosure-and-mahanavami-dibba', time: '3:20 pm' },
+					{ id: 'queens-bath', time: '5:00 pm' }
+				]
+			}
+		]
+	],
 	essentials: [
 		{
 			title: 'Tickets',
@@ -446,9 +470,9 @@ const hampi: Trip = {
 		{
 			title: 'Getting around',
 			items: [
-				'Day 1 and Day 2 are on foot; no vehicle reaches the riverside trail.',
-				'Day 3: bicycle (₹100–200), scooter (₹300–500) or a full-day auto (₹1,200–1,800).',
-				'Day 4: coracle ferry behind Virupaksha, then a scooter. The last ferry is about 5:30 pm.',
+				'Sacred Centre and riverside: on foot; no vehicle reaches the riverside trail.',
+				'Royal Centre: bicycle (₹100–200), scooter (₹300–500) or a full-day auto (₹1,200–1,800).',
+				'North bank: coracle ferry behind Virupaksha, then a scooter. The last ferry is about 5:30 pm.',
 				'Vittala battery car from the parking: about ₹20–30 return.'
 			]
 		},

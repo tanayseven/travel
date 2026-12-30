@@ -3,15 +3,19 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import { replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { placedStops } from '#lib/trips/index.ts';
+	import { placedStops, plansFor } from '#lib/trips/index.ts';
 	import type { PlacedStop, Trip } from '#lib/trips/types.ts';
-	import { loadVisited, saveVisited } from '#lib/visited.ts';
+	import { loadLength, loadVisited, saveLength, saveVisited } from '#lib/storage.ts';
 	import StopCard from './StopCard.svelte';
 	import TripMap from './TripMap.svelte';
 
 	let { trip }: { trip: Trip } = $props();
 
-	const stops = $derived(placedStops(trip));
+	const plans = $derived(plansFor(trip));
+	/** The chosen trip length in days. Unset means the full trip. */
+	let length = $state<number>();
+	const days = $derived(plans.find((plan) => plan.length === length) ?? trip.days);
+	const stops = $derived(placedStops(days));
 
 	/** The day on show, counted from 1. 0 means all days. */
 	let day = $state(1);
@@ -19,7 +23,7 @@
 	let selected = $state<string | null>(null);
 	const visited = new SvelteSet<string>();
 
-	const current = $derived(day === 0 ? undefined : trip.days[day - 1]);
+	const current = $derived(day === 0 ? undefined : days[day - 1]);
 	const visible = $derived(
 		stops.filter((stop) => (day === 0 || stop.day === day) && (!hiddenOnly || stop.hidden))
 	);
@@ -28,10 +32,31 @@
 	const hashFor = (d: number) => (d === 0 ? '#all' : `#day-${d}`);
 
 	function readHash() {
-		const next = [0, ...trip.days.map((_, i) => i + 1)].find((d) => hashFor(d) === location.hash);
+		const next = [0, ...days.map((_, i) => i + 1)].find((d) => hashFor(d) === location.hash);
 		if (next === undefined || next === day) return;
 		day = next;
 		selected = null;
+	}
+
+	/** A length in the link wins over the one saved in this browser. */
+	function readLength() {
+		const linked = Number(new URLSearchParams(location.search).get('days'));
+		if (linked) {
+			length = linked;
+			return;
+		}
+		// A plain link to day 4 needs the full trip, whatever was saved.
+		const linkedDay = Number(location.hash.match(/^#day-(\d+)$/)?.[1] ?? 0);
+		const saved = loadLength(trip.slug);
+		if (saved && linkedDay <= saved) length = saved;
+	}
+
+	function chooseLength(next: number) {
+		length = next;
+		if (day > next) day = 1;
+		selected = null;
+		saveLength(trip.slug, next);
+		replaceState(`?days=${next}${hashFor(day)}`, {});
 	}
 
 	function toggleSelected(id: string) {
@@ -58,6 +83,7 @@
 	}
 
 	onMount(() => {
+		readLength();
 		readHash();
 		loadVisited(trip.slug, visited);
 	});
@@ -71,6 +97,19 @@
 			<a class="back" href={resolve('/')}>← All trips</a>
 			<h1>{trip.name} trip planner</h1>
 			<p>{trip.description} Pick a day, tap a stop for its story, and tick it off as you go.</p>
+			{#if plans.length > 1}
+				<div class="lengths" role="group" aria-label="Trip length">
+					{#each plans as plan (plan.length)}
+						<button
+							type="button"
+							aria-pressed={plan.length === days.length}
+							onclick={() => chooseLength(plan.length)}
+						>
+							{plan.length} days
+						</button>
+					{/each}
+				</div>
+			{/if}
 		</div>
 		<div class="progress">
 			<div><b>{done}</b> / {stops.length} visited</div>
@@ -82,7 +121,7 @@
 <nav aria-label="Days">
 	<div class="wrap">
 		<a href="#all" aria-current={day === 0 ? 'true' : undefined}>All days</a>
-		{#each trip.days as { color }, i (i)}
+		{#each days as { color }, i (i)}
 			<a href={hashFor(i + 1)} aria-current={day === i + 1 ? 'true' : undefined}>
 				<span style:background="light-dark({color.light}, {color.dark})"></span>Day {i + 1}
 			</a>
@@ -154,6 +193,27 @@
 		margin-bottom: 8px;
 		color: inherit;
 		font-weight: 600;
+	}
+	.lengths {
+		display: inline-flex;
+		margin-top: 14px;
+		border: 2px solid var(--ink);
+		border-radius: 8px;
+		overflow: hidden;
+	}
+	.lengths button {
+		min-height: 44px;
+		padding: 0 16px;
+		border: 0;
+		background: none;
+		font-weight: 600;
+	}
+	.lengths button:focus-visible {
+		outline-offset: -4px;
+	}
+	.lengths button[aria-pressed='true'] {
+		background: var(--ink);
+		color: var(--land);
 	}
 	.progress {
 		text-align: right;

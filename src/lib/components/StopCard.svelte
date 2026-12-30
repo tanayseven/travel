@@ -12,6 +12,10 @@
 	}
 
 	let { stop, showDay, open, visited, ontoggle, onvisit }: Props = $props();
+
+	const mapsUrl = $derived(
+		`https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}`
+	);
 </script>
 
 <li
@@ -21,10 +25,15 @@
 >
 	<div class="row">
 		<span class="number">{showDay ? stop.day : stop.position}</span>
-		<button type="button" class="title" aria-expanded={open} onclick={ontoggle}>
-			<span class="name">{stop.name}{#if stop.hidden}<span class="tag">Hidden</span>{/if}</span>
-			<span class="meta">{showDay ? `Day ${stop.day} · ` : ''}{stop.time} · {stop.duration}</span>
-		</button>
+		<div>
+			<button type="button" class="title" aria-expanded={open} onclick={ontoggle}>
+				<span class="name">{stop.name}{#if stop.hidden}<span class="tag">Hidden</span>{/if}</span>
+				<span class="meta">{showDay ? `Day ${stop.day} · ` : ''}{stop.time} · {stop.duration}</span>
+			</button>
+			<a href={mapsUrl} target="_blank" rel="noopener" aria-label="Open {stop.name} in Google Maps">
+				Open in Google Maps ↗
+			</a>
+		</div>
 		<button
 			type="button"
 			class="check"
@@ -73,7 +82,16 @@
 		font-size: 14px;
 		font-weight: 800;
 	}
+	a {
+		display: inline-block;
+		padding: 6px 0;
+		color: var(--c);
+		font-size: 14px;
+		font-weight: 600;
+	}
 	.title {
+		display: block;
+		width: 100%;
 		min-height: 44px;
 		padding: 0;
 		border: 0;
