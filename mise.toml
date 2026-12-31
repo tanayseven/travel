@@ -17,6 +17,11 @@ description = "Type-check the project"
 depends = ["install"]
 run = "npm run check"
 
+[tasks.narrate]
+description = "Record the spoken guides that are new or changed"
+tools.uv = "0.11"
+run = "node scripts/narrate.mjs"
+
 [tasks.build]
 description = "Build the static site into build/"
 depends = ["install"]

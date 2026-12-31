@@ -12,3 +12,14 @@
 </svelte:head>
 
 {@render children()}
+
+<footer class="wrap">© 2026 Tanay PrabhuDesai</footer>
+
+<style>
+	footer {
+		padding-block: 20px;
+		color: var(--soft);
+		font-size: 14px;
+		text-align: center;
+	}
+</style>

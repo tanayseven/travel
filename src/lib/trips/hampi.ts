@@ -20,6 +20,10 @@ const hampi: Trip = {
 					lng: 76.4598,
 					description:
 						'A low granite hill beside Virupaksha with more than 30 shrines, many older than the empire (9th–14th century). Several are triple-shrined temples with stepped pyramid roofs. Legend says Shiva did penance here and burned Kama with his third eye.',
+					guide: [
+						'Start here to understand how old Hampi is as a sacred place. Long before the Vijayanagara kings founded their capital in 1336, pilgrims were climbing this sloping sheet of granite. The shrines scattered over it are plain and compact, with stepped roofs built up in flat layers of stone, quite unlike the tall carved towers you will see later.',
+						'Look for the temples with three sanctums opening off one shared hall. As you walk, notice the shallow steps and post holes cut straight into the rock. From the top, Virupaksha Temple lies just below you to the north, the bazaar runs away to the east, and boulder hills fill the horizon.'
+					],
 					tip: 'Ten-minute climb. The two-storey gateway on the north side frames the gopuram for photos. Come back here for sunset.'
 				},
 				{
@@ -31,6 +35,10 @@ const hampi: Trip = {
 					lng: 76.4587,
 					description:
 						'The oldest working temple in Hampi, with worship going back to at least the 7th century. Its east gopuram is about 50 m tall; Krishnadevaraya added the inner gopuram for his coronation in 1510. The Ranga Mandapa ceiling has rare Vijayanagara-era paintings.',
+					guide: [
+						'This is the heart of Hampi, and it never fell silent. When the city was sacked after the battle of Talikota in 1565, most temples were abandoned, but worship here carried on. Virupaksha is a form of Shiva, and the local goddess Pampa is his consort. Her name is an old name for the river, and Hampi is thought to come from it.',
+						'Pass under the great gateway and you enter a long courtyard, then a second, smaller gateway leading to the inner court. The pillared hall ahead has rearing lion-like beasts called yalis on its columns. Look up at the painted ceiling, where you can find the wedding of Shiva and Pampa and a procession carrying the sage Vidyaranya. The marriage of the two deities is still celebrated here every year.'
+					],
 					tip: 'Find the inverted shadow: a slit in a back chamber projects the gopuram upside down. Arrive before 8 am for the morning puja.'
 				},
 				{
@@ -42,6 +50,10 @@ const hampi: Trip = {
 					lng: 76.4668,
 					description:
 						'The 750 m street of stone pavilions in front of Virupaksha was once the empire’s richest market for gems, silk and horses. A large monolithic Nandi faces the temple from the far east end.',
+					guide: [
+						'Imagine this road crowded with merchants. Travellers from Portugal and Persia wrote with astonishment about the markets of Vijayanagara, where precious stones, cloth, flowers and horses changed hands in the open. The long rows of stone pavilions on both sides are what remains, and some were once two storeys high.',
+						'People lived and traded in these pavilions until recent times, when the street was cleared to protect the monument. Walk to the far end and the crowds thin out. The Nandi there, the bull who carries Shiva, is carved from a single boulder and looks back along the whole length of the street towards his master. Rough and weathered, he is known locally as Yeduru Basavanna. Steps nearby lead over the rise towards Achyutaraya Temple.'
+					],
 					tip: 'The temple chariot still runs down this street during the annual festival.'
 				},
 				{
@@ -53,6 +65,10 @@ const hampi: Trip = {
 					lng: 76.4599,
 					description:
 						'A 2.4 m monolithic Ganesha with a snake tied around his belly, from 1506. The name means “mustard-seed Ganesha”, a joke about his large belly.',
+					guide: [
+						'The story behind the snake is a favourite in India. Ganesha loved food, and one day he ate so much that his stomach was ready to burst. He caught a snake and tied it round his belly like a belt to hold it together. You can see the snake clearly in the carving.',
+						'An inscription nearby says the pavilion was put up in 1506 by a trader from Chandragiri, in today’s Andhra Pradesh, in memory of a Vijayanagara king. Walk round to the back of the statue if you can. The carving there suggests a female figure, often explained as Ganesha’s mother, Parvati, with the child sitting in her lap.'
+					],
 					tip: 'Open pavilion with good views; quick stop.'
 				},
 				{
@@ -64,6 +80,10 @@ const hampi: Trip = {
 					lng: 76.4612,
 					description:
 						'A larger, 4.5 m Ganesha carved from one boulder, with the sanctum built around it. Its belly is said to look like a Bengal gram seed. The tall slender pillars of its hall are among the most elegant in Hampi.',
+					guide: [
+						'From outside, the shrine looks modest. Step into the open hall first and take in the pillars, which are unusually tall and slim for Hampi, with small scenes of gods, dancers and animals carved on every face. Then look into the dark sanctum, where the giant Ganesha almost fills the room.',
+						'The statue was carved where the boulder stood, and the walls were raised around it afterwards. Part of the belly has been broken. A common explanation is that raiders smashed it in search of hidden treasure. The hall opens towards the valley, and it is a fine place to rest in the shade and look out over the ruins below.'
+					],
 					tip: 'The hall looks down over the Krishna Temple.'
 				},
 				{
@@ -75,6 +95,10 @@ const hampi: Trip = {
 					lng: 76.4605,
 					description:
 						'Built by Krishnadevaraya in 1513 after his victory at Udayagiri. The gopuram shows soldiers and battle scenes. Opposite runs the broad Krishna Bazaar, with a large stepped tank and central pavilion halfway along.',
+					guide: [
+						'This temple is a victory monument. Krishnadevaraya, the most celebrated of the Vijayanagara kings, captured the fort of Udayagiri from the Gajapati rulers of Odisha, and brought home an image of the child Krishna. He built this temple to house it. The story is recorded on a tall inscribed slab standing in the courtyard. The image itself is no longer here, and a surviving part of it is kept in the museum in Chennai.',
+						'At the entrance, look for the carved elephants beside the steps, and for the battle scenes in the plaster of the gateway tower. Inside, pillars show the ten forms of Vishnu. Then cross the road and go down to the old market street, where fields and banana plants now grow beside the ruined pavilions, and follow it to the stepped tank.'
+					],
 					tip: 'The tank is one of the quietest, most photogenic spots in the late afternoon.'
 				},
 				{
@@ -86,6 +110,10 @@ const hampi: Trip = {
 					lng: 76.4589,
 					description:
 						'At 6.7 m the largest monolith in Hampi, carved in 1528. Narasimha sits under a seven-headed serpent. Lakshmi once sat on his lap; after the city fell in 1565 only her hand on his back survived.',
+					guide: [
+						'Few sculptures in Hampi have such presence. Narasimha is the form of Vishnu that is half man and half lion, who appeared to save his young devotee Prahlada from a tyrant. Here he sits cross-legged with bulging eyes and a wide mouth, sheltered by the hoods of the serpent Shesha. Above them is an arch topped by a lion-like face.',
+						'Many visitors call the statue Ugra Narasimha, the fierce one. But with Lakshmi seated on his knee, he was originally shown in his calm and generous form. Her figure was broken away, and the damage is usually blamed on the sack of the city in 1565. Look carefully behind his waist and you may still find her hand resting there, a small and moving detail.'
+					],
 					tip: 'The stone knee bands are from a later restoration.'
 				},
 				{
@@ -96,7 +124,11 @@ const hampi: Trip = {
 					lat: 15.3293,
 					lng: 76.4591,
 					description:
-						'A 3 m Shiva linga standing in water from an ancient channel. Legend says a poor peasant woman (badava) had it made. A priest still climbs up daily to decorate it.',
+						'A 3 m Shiva linga standing in water from an ancient channel. Legend says a poor peasant woman (badava) had it made. Priests have long climbed onto it to perform the daily worship.',
+					guide: [
+						'The linga stands in a small, roofless chamber right beside Lakshmi Narasimha. It is carved from a single block of black stone and is one of the largest in Hampi. Look for the three lines cut into its face, which represent the three eyes of Shiva.',
+						'The floor stays under water because a channel from the days of the empire runs through the shrine. Followers link this to the story of the river Ganga, who came down from heaven and was caught in Shiva’s hair. With no roof above, sunlight falls directly on the stone, and its reflection moves over the walls.'
+					],
 					tip: 'Lovely light through the doorway in the late afternoon.'
 				},
 				{
@@ -109,6 +141,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'A 3.6 m statue of Virabhadra, a fierce form of Shiva, still worshipped and dressed by priests. Across the road, the finely carved Chandikeshwara temple is usually empty.',
+					guide: [
+						'Virabhadra is the warrior whom Shiva created in his anger, when his wife Sati died after being insulted by her own father. The tall figure carries a sword, bow, arrow and shield. Beside him stands a small figure with a ram’s head. That is Daksha, the father, who was beheaded and then forgiven. An inscription credits the temple to Jangamayya, a commander of the empire, in 1545.',
+						'Now cross the road to the Chandikeshwara temple. No worship takes place here today, so you can look at leisure. The front hall has columns shaped as rearing yalis with riders, cut with the confidence of the best royal workshops. It is a good place to study Vijayanagara carving without a crowd around you.'
+					],
 					tip: 'Most visitors drive straight past both.'
 				},
 				{
@@ -120,7 +156,11 @@ const hampi: Trip = {
 					lng: 76.4605,
 					hidden: true,
 					description:
-						'Two huge boulders leaning against each other on the Kamalapura road. Local legend says they are two sisters who mocked Hampi and were turned to stone.',
+						'Two huge boulders that leaned against each other on the Kamalapura road, until part of one fell in 2011. Local legend says they are two sisters who mocked Hampi and were turned to stone.',
+					guide: [
+						'In Kannada these rocks are called Akka Tangi Gudda, the hill of the elder and younger sister. For generations they leaned together to form a natural arch beside the road. A crack in one of them slowly widened, and in 2011 part of it broke away and fell, so what you see today differs from older photographs.',
+						'The stones are also a reminder of how this landscape was made. Hampi’s hills were not piled up by an earthquake. They are very ancient granite, cracked underground and then worn down by weather over an immense time, until only rounded boulders were left balanced on one another.'
+					],
 					tip: 'Then head back up Hemakuta for sunset.'
 				}
 			]
@@ -139,6 +179,10 @@ const hampi: Trip = {
 					lng: 76.4683,
 					description:
 						'The tallest hill in the Sacred Centre and the best sunrise in Hampi. A small Virabhadra temple sits on top. In the Ramayana, Sugriva hid here because Vali could not set foot on the hill.',
+					guide: [
+						'Take your time on the climb, because parts of the old stone path are steep and uneven. The hill is named after the sage Matanga, whose hermitage is said to have stood here. In the Ramayana, the monkey king Vali threw the body of a demon through the air, and drops of its blood fell on the hermitage. The angry sage declared that Vali would die if he ever set foot here. That made it the one safe refuge for his brother Sugriva.',
+						'From the top, the layout of the city becomes clear. Achyutaraya Temple lies directly below in its hidden valley, Virupaksha stands to the west, and the river curves past to the north. In the other direction, the land opens out towards the royal quarter. As the sun rises, the boulders turn from grey to gold.'
+					],
 					tip: '25–30 minute climb from the east end of the bazaar. Go with others and carry a torch.'
 				},
 				{
@@ -150,6 +194,10 @@ const hampi: Trip = {
 					lng: 76.47,
 					description:
 						'Built in 1534 under Achyuta Deva Raya, the last great temple before the fall. It sits in a hollow between two hills inside two walls, with very fine pillar carvings. Sule Bazaar, the “courtesans’ street”, runs north to the river.',
+					guide: [
+						'In inscriptions this temple is called Tiruvengalanatha, after the form of Vishnu worshipped at Tirupati. It came to be known by the name of the king in whose reign it was built. You pass through two gateways, one after the other, into two courtyards, each with its own high wall. The unusual direction of the plan is explained by the valley, as the temple faces north towards the river.',
+						'Inside, look at the hall where the marriage of the deities was performed, and at the pillars carved with musicians, animals and playful Krishna scenes. Then stand at the outer gate and look down the street. The bazaar is almost as wide as the one at Virupaksha, but grass has taken over. Beside it is a stepped tank with a small pavilion in the middle.'
+					],
 					tip: 'Usually near-empty in the morning.'
 				},
 				{
@@ -161,6 +209,10 @@ const hampi: Trip = {
 					lng: 76.4684,
 					description:
 						'Chakratirtha is the holiest bathing point, where the river turns north. The temple has Rama, Sita and Lakshmana carved from one boulder. Nearby rocks carry a reclining Vishnu and rows of small lingas.',
+					guide: [
+						'Here the river squeezes between boulders and bends sharply. Pilgrims have bathed at this spot for centuries, and many still do, although the current is strong. The name Chakratirtha is linked to the discus, or chakra, of Vishnu.',
+						'Kodandarama means Rama with his bow. The figures inside the temple are cut into the face of a boulder, with Sugriva and Hanuman beside the family. Tradition says this is where Rama crowned Sugriva king of the monkeys after the death of Vali. The temple is still in worship, so take off your shoes and keep your voice low. Outside, trees shade the steps, and coracles wait along the bank.'
+					],
 					tip: 'The riverside carvings are not signposted; ask a guide or local.'
 				},
 				{
@@ -172,6 +224,10 @@ const hampi: Trip = {
 					lng: 76.4672,
 					description:
 						'Round boats of woven bamboo have crossed the Tungabhadra for centuries. A 20–30 minute ride drifts past boulders and temple ruins.',
+					guide: [
+						'A coracle looks like a giant floating basket, and that is nearly what it is. Split bamboo is woven into a wide bowl, then covered with sheeting and sealed with tar. In older times hides did the same job. The Portuguese traveller Domingo Paes, who came here around 1520, described people crossing the river in round boats like baskets.',
+						'Because the boat has no front or back, the boatman steers with a single paddle, and may spin you round for fun. From the water you see things that are hidden from the path, including small shrines and carvings close to the waterline. Ask for a life jacket, sit low, and do not go when the river is high after rain or a release from the dam.'
+					],
 					tip: 'About ₹100–400 per person; agree the price first.'
 				},
 				{
@@ -184,6 +240,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'A shrine on the boulders above Kodandarama: Hanuman meditating inside a six-pointed yantra, ringed by twelve monkeys. Linked to the saint Vyasatirtha, Krishnadevaraya’s guru.',
+					guide: [
+						'Most images of Hanuman show him flying, fighting or kneeling before Rama. Here he sits in meditation with his legs crossed, held inside a sacred diagram, and that makes this shrine special to his followers.',
+						'The story told here is about Vyasatirtha, the scholar and saint who guided the Vijayanagara court. Each day he drew Hanuman on the rock with charcoal, and each day, when his prayers were finished, the drawing vanished and a monkey leapt away. At last he fixed the image within the diagram, so that Hanuman would stay. Tradition counts this as the first of 732 Hanuman images that he set up. The shrine is in active worship, and is busiest on Saturdays.'
+					],
 					tip: 'Short scramble; fine river view.'
 				},
 				{
@@ -196,6 +256,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'The Varaha gateway carries the boar, the royal emblem of the Vijayanagara kings. Sugriva’s Cave is where Sita’s jewels were hidden; the coloured streaks of Sita Saragu are said to be marks from her sari.',
+					guide: [
+						'This stretch of the path packs several stories into a short walk. On the Varaha gateway, look for the royal crest. A boar stands with an upright dagger, and the sun and moon are above. The boar is Varaha, the form of Vishnu who lifted the earth out of the ocean, and the kings used the emblem to show that they too protected the world.',
+						'Further along, a gap between leaning boulders is known as Sugriva’s Cave. In the Ramayana, Sita dropped her jewels as the demon king Ravana carried her away through the sky. Sugriva’s monkeys found them and kept them safe here until they could be shown to Rama. Natural streaks in the sheet of rock nearby are pointed out as the marks of her trailing garment.'
+					],
 					tip: 'All along the riverside trail.'
 				},
 				{
@@ -208,6 +272,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'Stone pillars in the riverbed are the remains of a 16th-century bridge to Anegundi. The Purandara Mandapa is linked to Purandara Dasa, the father of Carnatic music.',
+					guide: [
+						'The rows of stone pillars standing in the water once carried a crossing towards Anegundi, on the far bank. The deck has gone, but the pillars have stood up to centuries of monsoon floods. They are a reminder that the capital was not on one bank alone. People, animals and goods had to move between the two.',
+						'The low, open hall by the river is named after Purandara Dasa, a wealthy merchant who, according to tradition, gave away everything he had to become a wandering singer of devotional songs. He also shaped the exercises with which students of South Indian classical music still begin. He is believed to have spent his last years here. In the monsoon the hall can be partly under water.'
+					],
 					tip: 'Sit at the hall’s edge with the river at your feet.'
 				},
 				{
@@ -220,6 +288,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'A 5 m stone arch where the king was weighed against gold or grain on festivals, which was then given to priests and the poor.',
+					guide: [
+						'The Kannada name is Tula Bhara, which means weighing on a scale. On special days, such as an eclipse, a coronation or the new year, a great balance was hung from this beam. The king sat on one side, and gold, jewels or grain were piled on the other until the two were level. Everything was then given away.',
+						'Look up at the underside of the beam and you can see the stone loops from which the scales were hung. At the foot of one pillar is a worn carving that is thought to show the king with his queens. The gift was an act of faith, but it was also public theatre, performed close to the most splendid temple of the city.'
+					],
 					tip: 'Look for the faint carving of the king on one pillar.'
 				},
 				{
@@ -231,6 +303,10 @@ const hampi: Trip = {
 					lng: 76.4755,
 					description:
 						'The most ornate building in Hampi, expanded under Krishnadevaraya and Achyutaraya and never finished. The stone chariot is a Garuda shrine and appears on the ₹50 note. The musical pillars of the main hall are now cordoned off.',
+					guide: [
+						'This is where the builders of Vijayanagara showed everything they could do. Vittala is a form of Vishnu, and the courtyard is laid out like a small city of halls around his shrine. The famous chariot in front looks like a single carving, but it was put together from many granite blocks, with joints so fine that they are hard to see. It once had a brick tower on top. The two elephants in front were placed there later, and traces of the original horses can still be found behind them.',
+						'Now look at the main hall. Its outer pillars are clusters of slim columns cut from one stone, and when tapped, many of them gave out musical notes. Visitors are no longer allowed to strike them, because the stone was being damaged. Look also at the base of the hall, where a long line of horses is led by foreign traders. At certain angles, one carving on a pillar can be read as several different animals.'
+					],
 					tip: 'Battery car from the parking (about ₹20–30). Keep your ticket for the Zenana Enclosure.'
 				},
 				{
@@ -242,6 +318,10 @@ const hampi: Trip = {
 					lng: 76.4796,
 					description:
 						'A 1 km market street running east from the temple, once a busy horse market where Portuguese and Persian traders brought horses. A stepped tank lies along it.',
+					guide: [
+						'A capital at war needed horses, and good ones could not easily be bred in this climate. They came by sea from Arabia and Persia to the ports of the west coast, then overland to markets like this one. The kings paid high prices, and for a time the Portuguese controlled much of the trade.',
+						'Walk between the broken pavilions and look at how wide the street is. It had to hold processions as well as buyers and sellers. The large stepped tank to one side has a pavilion at its centre. During the boat festival, images of the gods were floated on the water. Today you are more likely to share the place with goats and birds.'
+					],
 					tip: 'Quieter than the temple itself.'
 				},
 				{
@@ -254,6 +334,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'Talarigatta was a toll gate on the road to the Anegundi crossing. The graceful Gejjala Mandapa at the start of Vittala Bazaar is passed by almost everyone.',
+					guide: [
+						'Every visitor who came from the river had to pass through gates like Talarigatta. It is a tall, damaged structure of heavy stone, and the road still runs through it. Guards could watch the traffic here and collect payment before anyone went further into the city.',
+						'The Gejjala Mandapa stands on its own beside the road towards Vittala. Nobody is certain what it was for, though it may have been used in temple festivals. Its raised platform and delicate columns are as good as many of the more famous halls. Look for the small carved figures on the pillars, and enjoy having the place to yourself.'
+					],
 					tip: 'Optional; then take an auto to the Zenana Enclosure on the same ticket.'
 				}
 			]
@@ -273,6 +357,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'A 14th-century temple several metres below ground, buried under silt for centuries. The sanctum is often partly flooded because it lies below an old water channel.',
+					guide: [
+						'The temple was not built to be a secret. When it was in use the ground was lower, and over time soil gathered around it until only the top could be seen. Archaeologists cleared it in the 1980s. You now walk down to it between green lawns, which hide its true size until you are close.',
+						'Its proper name is Prasanna Virupaksha, after the same form of Shiva who is worshipped in the great temple by the bazaar. An inscription from 1513 records villages given to it by Krishnadevaraya. The style is simple and heavy, with plain pillars and low ceilings, because this is one of the older buildings in the royal area. Mind your head and your step, as the floor is often wet and bats live inside.'
+					],
 					tip: 'Cool and quiet early in the morning.'
 				},
 				{
@@ -284,6 +372,10 @@ const hampi: Trip = {
 					lng: 76.4688,
 					description:
 						'The kings’ private chapel. Outer walls show the Mahanavami parade of elephants, horses and dancers; inner walls tell the whole Ramayana panel by panel. Four polished black pillars inside show forms of Vishnu.',
+					guide: [
+						'The name is often translated as the temple of a thousand Ramas, and once you see the walls you will understand why. This small temple dates from the early 15th century and stood where the royal enclosure met the rest of the palace quarter. Paths from several parts of the city led to it.',
+						'Follow the outer wall first, where rows of elephants, horses, soldiers and dancing women march past, one above the other. Then go in and walk around the shrine. The panels tell the Ramayana like a picture book cut in stone, and you can find Rama breaking the bow, Sita being carried away and Hanuman leaping to Lanka. Inside the hall, the four dark pillars have been polished until they shine, and are carved with rare care.'
+					],
 					tip: 'Free entry; go early to avoid groups.'
 				},
 				{
@@ -295,6 +387,10 @@ const hampi: Trip = {
 					lng: 76.4706,
 					description:
 						'The seat of royal power; the wooden palaces burned in 1565. The Mahanavami Dibba is an 8 m platform from which the king watched Dasara, its sides carved with hunts, dancers and foreign envoys. The Great Stepped Tank was found only in the 1980s.',
+					guide: [
+						'Within these long walls the kings of Vijayanagara lived and ruled. What you see now are mostly foundations, because the upper parts of the palaces were made of wood and burned when the city fell. The rows of stone sockets near the entrance are thought to belong to a great audience hall, with a forest of wooden pillars.',
+						'Climb the Mahanavami platform for the best view. For nine nights each autumn, the king watched wrestling, dancing, fireworks and parades of elephants from this place. Travellers who saw the festival filled pages describing it. The platform was enlarged several times, and its lower carvings show hunting, foreign visitors and processions. Then walk to the stepped tank. Its dark stone blocks fit together in perfect small pyramids of steps, and stone channels nearby brought the water in.'
+					],
 					tip: 'Look for the secret underground chamber and the numbered masons’ marks on the tank blocks.'
 				},
 				{
@@ -306,6 +402,10 @@ const hampi: Trip = {
 					lng: 76.4725,
 					description:
 						'Plain outside; inside, a 15 m pool ringed by a corridor of balconies and Indo-Islamic domed ceilings, each one different. A moat kept it cool.',
+					guide: [
+						'From the outside you might take this for a storehouse, and that is part of its charm. Step in, and the plain walls give way to arches, balconies and light. The large square pool in the middle is open to the sky, and a covered walk runs all the way round it.',
+						'Look up as you go around. The small vaults over the corridor have patterns in plaster, and no two are quite the same. The balconies lean out over the water on carved supports. Despite the name, nobody knows that it belonged to the queens. It may have been used by the king and his court. The ditch around the building once held water, and a small bridge led across it. The pool is dry today.'
+					],
 					tip: 'The small Chandrashekhara temple next door is almost always empty.'
 				},
 				{
@@ -318,6 +418,11 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'An eight-sided pool with a pavilion; a bent city gate with reliefs of Bhima and Draupadi; and a stately Jain temple from 1385 with a monolithic lamp pillar.',
+					guide: [
+						'These three quiet places show very different sides of the city. The Octagonal Bath is a pool in the shape of a ring, with a platform in the middle and a pillared walk around it. It is simple and geometric, and quite unlike the ornate Queen’s Bath.',
+						'Bhima’s Gate is a lesson in defence. The passage turns sharply, so that attackers could not charge straight through. Its carvings recall the Mahabharata, in which Bhima takes revenge for the insult to Draupadi.',
+						'Ganigitti means the oil-woman, and nobody remembers why the temple has that name. It was built in 1385 by Irugappa, a Jain general who served a Hindu king, and it is dedicated to the teacher Kunthunatha. The tall lamp column in front carries an inscription that tells the story. The stepped, pyramid-shaped roof looks back to the older style of Hemakuta Hill.'
+					],
 					tip: 'Three quiet stops on the road to Kamalapura.'
 				},
 				{
@@ -329,6 +434,10 @@ const hampi: Trip = {
 					lng: 76.4771,
 					description:
 						'The ASI museum’s highlight is a large scale model of the whole site, plus sculptures, hero stones, copper-plate grants, coins and weapons.',
+					guide: [
+						'A visit here helps the ruins make sense. Begin with the large model in the courtyard, which shows the river, the ridges and the main monuments. Walk around it and trace the route you have followed so far. You will see how the builders used the hills as natural walls, and why the sacred and royal quarters are set apart.',
+						'Near the entrance are statues of King Krishnadevaraya with two of his queens. The galleries hold sculptures brought in from ruined shrines, memorial stones for warriors and for widows, and everyday objects found during digging. Do not miss the coins. They are tiny, but they show the wealth of the empire and the gods its kings honoured. Old photographs show the monuments before they were cleared and repaired.'
+					],
 					tip: 'Closed Fridays. Good for the hottest hour of the day.'
 				},
 				{
@@ -341,6 +450,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'A large temple from 1540 on the edge of Kamalapura with a huge 64-pillared hall. Late-Vijayanagara style without the Vittala crowds.',
+					guide: [
+						'This was once the centre of its own suburb. The temple is dedicated to Rama at the moment of his coronation, which is what Pattabhirama means. It was built in the time of Achyuta Deva Raya, when the city was still growing and new districts had their own temples and markets.',
+						'The enclosure is huge, and the first thing you feel is space. Cross the open courtyard to the main hall, and notice how the pillars at the front become groups of slender columns and rearing animals, much like those at Vittala. The tower over the gateway still has some of its plaster figures. No image is worshipped here now, and you may well be the only visitor. Late in the day, the low sun reaches deep into the hall.'
+					],
 					tip: 'Very few visitors.'
 				},
 				{
@@ -352,6 +465,10 @@ const hampi: Trip = {
 					lng: 76.472,
 					description:
 						'In the Zenana Enclosure: the Lotus Mahal, a two-storey pavilion with lotus-bud arches, and the Elephant Stables, 11 domed chambers alternating Islamic and Hindu styles, with watchtowers and Guards’ Quarters.',
+					guide: [
+						'The high walls and watchtowers here led people to call it the Zenana, the enclosure of the royal women, though historians are not sure who really used it. The Lotus Mahal has open arches with many curves, like the petals of an opening bud, and a roof that rises in small pyramids. It joins Islamic arches with Hindu temple roofs, a mixture that became the special style of the Vijayanagara court.',
+						'Pass through the wall to reach the Elephant Stables. Eleven tall chambers stand in a row, and each is big enough for the royal elephants. The domes change shape from one to the next, in matching pairs on either side of the centre, where a tower may once have held musicians. The building beside it, with a raised veranda, is known as the Guards’ Quarters. Everything here faces a wide, open lawn that was probably a parade ground.'
+					],
 					tip: 'Same ticket as Vittala if used the same day; closes about 5:30 pm.'
 				},
 				{
@@ -364,6 +481,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'On Malyavanta Hill, where Rama is said to have waited out the monsoon. The sanctum is built around a carved boulder, and the walls have unusual fish and sea-creature carvings.',
+					guide: [
+						'After a day among ruins, this is a living temple. You may hear the Ramayana being chanted, a tradition that has been kept up here for many years. Rama and Lakshmana spent the rains on this hill, waiting for the weather to clear before they could search for Sita. Inside, the images are carved on a great boulder, with Rama shown seated and calm. The top of the rock pushes out through the roof, and has a small tower built on it.',
+						'Go out behind the temple and climb a little way over the rocks. You will find a natural cleft with water in it, said to have been opened by an arrow, and beside it rows of small lingas and Nandis cut into the stone. From there the view runs west over the whole ruined city, and the sun goes down behind the hills you climbed on your first days.'
+					],
 					tip: 'Climb the boulders behind for a peaceful sunset.'
 				}
 			]
@@ -382,6 +503,10 @@ const hampi: Trip = {
 					lng: 76.4697,
 					description:
 						'Traditionally the birthplace of Hanuman, with a white temple on top reached by about 575 steps. The sunrise view over the river and paddies is arguably the best in the region.',
+					guide: [
+						'The hill takes its name from Anjana, the mother of Hanuman. This side of the river is identified with Kishkindha, the monkey kingdom of the Ramayana, and for many pilgrims the climb is an act of devotion. You will hear them calling out the name of Rama as they go. Other places in India also claim to be the birthplace of Hanuman, but few have a setting like this.',
+						'The white steps wind up between boulders, with a few places to rest. At the top is a small whitewashed temple, and monkeys who clearly feel at home. Walk to the edge and look south. The river lies below you, green fields of rice and banana fill the valley, and beyond them are the towers of Hampi. On a clear morning you can pick out Virupaksha and Vittala.'
+					],
 					tip: '30–40 minute climb. Monkeys: keep bags closed.'
 				},
 				{
@@ -393,6 +518,10 @@ const hampi: Trip = {
 					lng: 76.4774,
 					description:
 						'A lotus-covered lake sacred in the Ramayana, where Shabari waited for Rama. A Lakshmi temple and a small cave linked to Shabari stand beside it.',
+					guide: [
+						'In Hindu tradition there are five especially holy lakes, and this is one of them. The goddess Pampa is said to have prayed here to win Shiva as her husband, the same couple whose wedding is celebrated across the river at Virupaksha.',
+						'It is also the setting of one of the gentlest episodes in the Ramayana. Shabari was a poor old woman who had waited for years to meet Rama. When he came, she offered him wild berries, and tasted each one first to be sure that it was sweet. Others were shocked, but Rama accepted them for the love with which they were given. The tank is small, and set among rocks and trees. When the lotuses are in flower they almost hide the water.'
+					],
 					tip: 'Quiet in the morning.'
 				},
 				{
@@ -405,6 +534,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'The first capital, a living village inside 14th-century walls. See the Ranganatha Temple, the arched Gagan Mahal and Huchappayyana Matha, with some of the finest dancer carvings on black stone pillars.',
+					guide: [
+						'Anegundi is older than Hampi’s empire, and it has outlived it. Its name is usually explained as the elephant pit, or the place of elephants, and there was a fortified town here before the capital grew up on the southern bank. Families descended from the royal line still live in the area. Walk slowly, as this is a home to people and not a museum. You will see painted doorways, stone platforms outside the houses, and a tall wooden temple car waiting for the next festival.',
+						'In the square, the Gagan Mahal shows the same mix of arches and balconies that you saw in the royal quarter. Then go towards the river to find the Huchappayyana Matha. Its polished black pillars look as if they had been turned on a lathe, and its panels of dancers are full of movement. They seem to belong to an older style than the building around them. Remains of the old gate and walls stand at the edge of the village.'
+					],
 					tip: 'Buy banana-fibre crafts from the Kishkinda Trust shop.'
 				},
 				{
@@ -417,6 +550,10 @@ const hampi: Trip = {
 					hidden: true,
 					description:
 						'Chintamani is a riverside temple below cliffs, where Rama is said to have shot the arrow that killed Vali. Nava Brindavana is an island with the tombs of nine Madhva saints.',
+					guide: [
+						'The Chintamani temple stands where the river bends below a wall of rock. In the Ramayana, Rama promised to help Sugriva win back his throne. While Sugriva fought his brother Vali, Rama shot from a hiding place. People here will show you a spot where he is said to have stood, and a cave by the water where he and Sugriva are believed to have talked. Whether it was right to shoot from hiding is a question that has been debated ever since.',
+						'Out in the river is Nava Brindavana, which means the nine tombs. They hold saints who followed the teacher Madhva, among them Padmanabha Tirtha and Vyasatirtha, the guru of kings. This is a very holy place for their followers. If you cross, dress modestly, do not touch the tombs, and follow the instructions of the priests.'
+					],
 					tip: 'Boat access depends on the river level; check locally.'
 				},
 				{
@@ -428,6 +565,10 @@ const hampi: Trip = {
 					lng: 76.4345,
 					description:
 						'A reservoir ringed by giant boulders, with coracle rides and a calm sunset. About 4 km west of the ferry point.',
+					guide: [
+						'After four days of temples, this is a place simply to sit still. The lake is part of the modern irrigation system fed by the Tungabhadra dam, so it is far younger than anything else on this trip. The setting feels ancient all the same, with bare granite hills rising straight from the water and rice fields below.',
+						'Coracles go out from the bank, and in the late afternoon the boulders glow orange and are mirrored in the lake. It is also a good area for watching birds, so bring binoculars if you have them. The water is deep, with hidden rocks and currents, and people have died here. Enjoy it from the boat or the shore. Leave enough time for the drive back, because the ferry stops running in the evening.'
+					],
 					tip: 'Do not swim or cliff-jump; there have been drownings.'
 				}
 			]

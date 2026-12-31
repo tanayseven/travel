@@ -1,18 +1,25 @@
 <script lang="ts">
+	import { narrator } from '#lib/narrator.svelte.ts';
 	import type { PlacedStop } from '#lib/trips/types.ts';
+	import StopGuide from './StopGuide.svelte';
 
 	interface Props {
 		stop: PlacedStop;
+		/** Whether there is audio for the stop. */
+		recorded: boolean;
 		/** Number and label the stop by day instead of by its position in the day. */
 		showDay: boolean;
 		open: boolean;
 		visited: boolean;
 		ontoggle: () => void;
 		onvisit: () => void;
+		onlisten: () => void;
 	}
 
-	let { stop, showDay, open, visited, ontoggle, onvisit }: Props = $props();
+	let { stop, recorded, showDay, open, visited, ontoggle, onvisit, onlisten }: Props = $props();
 
+	const listening = $derived(narrator.stopId === stop.id);
+	const listenLabel = $derived(!listening || narrator.failed ? 'Listen' : narrator.playing ? 'Pause' : 'Resume');
 	const mapsUrl = $derived(
 		`https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}`
 	);
@@ -30,9 +37,17 @@
 				<span class="name">{stop.name}{#if stop.hidden}<span class="tag">Hidden</span>{/if}</span>
 				<span class="meta">{showDay ? `Day ${stop.day} · ` : ''}{stop.time} · {stop.duration}</span>
 			</button>
-			<a href={mapsUrl} target="_blank" rel="noopener" aria-label="Open {stop.name} in Google Maps">
-				Open in Google Maps ↗
-			</a>
+			<div class="actions">
+				{#if recorded}
+					<button type="button" class="listen" aria-label="{listenLabel}: {stop.name}" onclick={onlisten}>
+						<span aria-hidden="true">{listening && narrator.playing ? '❚❚' : '▶'}</span>
+						{listenLabel}
+					</button>
+				{/if}
+				<a href={mapsUrl} target="_blank" rel="noopener" aria-label="Open {stop.name} in Google Maps">
+					Open in Google Maps ↗
+				</a>
+			</div>
 		</div>
 		<button
 			type="button"
@@ -45,10 +60,7 @@
 		</button>
 	</div>
 	{#if open}
-		<div class="body">
-			<p>{stop.description}</p>
-			{#if stop.tip}<p class="tip">{stop.tip}</p>{/if}
-		</div>
+		<StopGuide {stop} {recorded} />
 	{/if}
 </li>
 
@@ -81,6 +93,25 @@
 		color: var(--land);
 		font-size: 14px;
 		font-weight: 800;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 16px;
+		margin-top: 4px;
+	}
+	.listen {
+		min-height: 36px;
+		padding: 0 14px;
+		border: 2px solid var(--c);
+		border-radius: 18px;
+		background: none;
+		font-size: 14px;
+		font-weight: 600;
+	}
+	.listen span {
+		font-size: 11px;
 	}
 	a {
 		display: inline-block;
@@ -149,18 +180,5 @@
 	.visited svg {
 		stroke: var(--land);
 		opacity: 1;
-	}
-	.body {
-		padding: 0 14px 14px 56px;
-	}
-	.body p {
-		margin: 0 0 8px;
-		max-width: 65ch;
-	}
-	.body .tip {
-		padding: 8px 10px;
-		border-radius: 6px;
-		background: var(--sea);
-		font-size: 15px;
 	}
 </style>

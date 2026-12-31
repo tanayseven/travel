@@ -3,9 +3,11 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import { replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { narrator } from '#lib/narrator.svelte.ts';
 	import { placedStops, plansFor } from '#lib/trips/index.ts';
 	import type { PlacedStop, Trip } from '#lib/trips/types.ts';
 	import { loadLength, loadVisited, saveLength, saveVisited } from '#lib/storage.ts';
+	import { recordingFor } from '#lib/recordings.ts';
 	import StopCard from './StopCard.svelte';
 	import TripMap from './TripMap.svelte';
 
@@ -77,6 +79,12 @@
 		}
 	}
 
+	function listen(stop: PlacedStop) {
+		// Play within the tap itself: phones refuse to start audio any later.
+		narrator.toggle(trip.slug, stop);
+		selected = stop.id;
+	}
+
 	function toggleVisited(id: string) {
 		if (!visited.delete(id)) visited.add(id);
 		saveVisited(trip.slug, visited);
@@ -86,10 +94,11 @@
 		readLength();
 		readHash();
 		loadVisited(trip.slug, visited);
+		return narrator.start();
 	});
 </script>
 
-<svelte:window onhashchange={readHash} />
+<svelte:window onhashchange={readHash} onpagehide={() => narrator.stop()} />
 
 <header class="banner">
 	<div class="wrap">
@@ -151,11 +160,13 @@
 			{#each visible as stop (stop.id)}
 				<StopCard
 					{stop}
+					recorded={!!recordingFor(trip.slug, stop.id)}
 					showDay={day === 0}
 					open={selected === stop.id}
 					visited={visited.has(stop.id)}
 					ontoggle={() => toggleSelected(stop.id)}
 					onvisit={() => toggleVisited(stop.id)}
+					onlisten={() => listen(stop)}
 				/>
 			{:else}
 				<li class="empty">{hiddenOnly ? 'No hidden spots here.' : 'No stops yet.'}</li>

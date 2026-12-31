@@ -9,7 +9,10 @@ export interface Stop {
 	lng: number;
 	/** Marks a lesser-known place, for the "Hidden spots only" filter. */
 	hidden?: boolean;
+	/** A short summary, shown and read out first. */
 	description: string;
+	/** The longer guide, one entry per paragraph. It follows the description, so it need not repeat it. */
+	guide?: string[];
 	tip?: string;
 }
 

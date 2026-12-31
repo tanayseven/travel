@@ -25,6 +25,14 @@ The matching npm scripts (`npm run dev` and so on) work too.
 
 The trip then appears on the home page and at `/trips/<slug>/`. Link to one day with `#day-2`, or to every day with `#all`.
 
+Give each stop a `guide` for the longer text, then record it:
+
+```sh
+mise run narrate
+```
+
+This reads the description, guide and tip aloud with [Piper](https://github.com/OHF-Voice/piper1-gpl) and the `en_GB-cori-high` voice (public domain recordings), and writes the MP3s to `static/audio/` and the sentence timings to `src/lib/audio/`. Commit both. Only stops whose text changed are recorded again, and CI fails if a recording is out of date. The first run downloads the voice, about 115 MB. If a name is mispronounced, add its IPA to `scripts/pronunciation.json`.
+
 To offer shorter versions of a trip, add `shorterPlans`. Each plan reuses whole days or regroups existing stops with new times; `hampi.ts` has a 3-day and a 2-day example. Readers switch between them on the trip page, and `?days=2` links to one directly.
 
 ## Layout

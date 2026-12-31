@@ -37,3 +37,20 @@ export function saveLength(slug: string, days: number) {
 		// The choice is still in the URL.
 	}
 }
+
+/** The narration speed last chosen in this browser. */
+export function loadRate(): number | undefined {
+	try {
+		return Number(localStorage.getItem('narration-rate')) || undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+export function saveRate(rate: number) {
+	try {
+		localStorage.setItem('narration-rate', String(rate));
+	} catch {
+		// The speed still applies until the page is closed.
+	}
+}
