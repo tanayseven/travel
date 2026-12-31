@@ -24,7 +24,7 @@
 					<span class="region">{trip.region}</span>
 					<p>{trip.description}</p>
 					<span class="count">
-						{plansFor(trip).map((days) => days.length).join(' / ')} days ·
+						{[...new Set(plansFor(trip).map(({ days }) => days.length))].join(' / ')} days ·
 						up to {placedStops(trip.days).length} stops
 					</span>
 				</a>

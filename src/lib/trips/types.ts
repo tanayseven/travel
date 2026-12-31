@@ -36,6 +36,8 @@ export interface Stop {
 	/** Only use photos that are in the public domain or CC0. */
 	photos?: Photo[];
 	tip?: string;
+	/** How to reach the stop from the one before it, with distance and time. */
+	travel?: string;
 }
 
 export interface Day {
@@ -48,10 +50,26 @@ export interface Day {
 	stops: Stop[];
 }
 
-/** A day of a shorter plan, made from stops that are already in the trip. */
+/** A day of a plan, made from stops that are already in the trip. */
 export interface PlanDay extends Omit<Day, 'stops'> {
 	/** Stop ids in visiting order, each with its start time in this plan. */
-	stops: { id: string; time: string }[];
+	stops: { id: string; time: string; duration?: string; travel?: string }[];
+}
+
+/** The days of a plan: a number reuses that day of the full trip, counted from 1. */
+export type PlanDays = (number | PlanDay)[];
+
+export interface Transport {
+	/** Used in the URL, as in ?days=1&by=auto. */
+	id: string;
+	name: string;
+}
+
+/** One way to do the trip. */
+export interface Plan {
+	/** Set when there are several plans of this length, one for each way to get around. */
+	transport?: Transport;
+	days: Day[];
 }
 
 export interface Trip {
@@ -63,11 +81,11 @@ export interface Trip {
 	/** The full trip. */
 	days: Day[];
 	/**
-	 * Optional plans for people with less time. Each is a list of days: a number reuses that day
-	 * of the full trip (counted from 1), and a PlanDay regroups stops into a new day.
-	 * Give each plan a different length.
+	 * Optional other ways to do the trip, built from the stops in `days`. Give each a different
+	 * length, or a different transport: readers then choose how to get around, and the one with the
+	 * most stops is the default. The full trip is added unless there are plans of its length.
 	 */
-	shorterPlans?: (number | PlanDay)[][];
+	plans?: (PlanDays | { transport: Transport; days: PlanDays })[];
 	/** "Before you go" lists. */
 	essentials: { title: string; items: string[] }[];
 	note?: string;

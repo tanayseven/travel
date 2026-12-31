@@ -38,6 +38,23 @@ export function saveLength(slug: string, days: number) {
 	}
 }
 
+/** The way to get around last chosen in this browser. */
+export function loadTransport(slug: string): string | undefined {
+	try {
+		return localStorage.getItem(`transport:${slug}`) ?? undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+export function saveTransport(slug: string, id: string) {
+	try {
+		localStorage.setItem(`transport:${slug}`, id);
+	} catch {
+		// The choice is still in the URL.
+	}
+}
+
 /** The narration speed last chosen in this browser. */
 export function loadRate(): number | undefined {
 	try {

@@ -1,10 +1,11 @@
+import { hampiPlans } from './_hampi-plans.ts';
 import type { Trip } from './types.ts';
 
 const hampi: Trip = {
 	slug: 'hampi',
 	name: 'Hampi',
 	region: 'Karnataka, India',
-	description: 'The ruins of the Vijayanagara capital, zone by zone, in two to four days.',
+	description: 'The ruins of the Vijayanagara capital, zone by zone, in one to four days.',
 	days: [
 		{
 			title: 'Sacred Centre and Hampi Bazaar',
@@ -675,8 +676,8 @@ const hampi: Trip = {
 					time: '3:30 pm',
 					duration: '30 min',
 					name: 'Talarigatta Gate and Gejjala Mandapa',
-					lat: 15.3448,
-					lng: 76.478,
+					lat: 15.3366,
+					lng: 76.4863,
 					hidden: true,
 					description:
 						'Talarigatta was a toll gate on the road to the Anegundi crossing. The graceful Gejjala Mandapa at the start of Vittala Bazaar is passed by almost everyone.',
@@ -1062,8 +1063,8 @@ const hampi: Trip = {
 					time: '2:00 pm',
 					duration: '1.5 hr',
 					name: 'Chintamani and Nava Brindavana',
-					lat: 15.3492,
-					lng: 76.4885,
+					lat: 15.3478,
+					lng: 76.4927,
 					hidden: true,
 					description:
 						'Chintamani is a riverside temple below cliffs, where Rama is said to have shot the arrow that killed Vali. Nava Brindavana is an island with the tombs of nine Madhva saints.',
@@ -1094,8 +1095,8 @@ const hampi: Trip = {
 					time: '3:45 pm',
 					duration: '1 hr',
 					name: 'Sanapur Lake',
-					lat: 15.3452,
-					lng: 76.4345,
+					lat: 15.3585,
+					lng: 76.4314,
 					description:
 						'A reservoir ringed by giant boulders, with coracle rides and a calm sunset. About 4 km west of the ferry point.',
 					guide: [
@@ -1113,30 +1114,7 @@ const hampi: Trip = {
 			]
 		}
 	],
-	shorterPlans: [
-		// Three days: everything except the north bank.
-		[1, 2, 3],
-		// Two days: the Sacred Centre, then the main sights of days 2 and 3. Vittala and the
-		// Zenana Enclosure share a same-day ticket, so they stay together.
-		[
-			1,
-			{
-				title: 'Matanga sunrise, Vittala and the Royal Centre',
-				summary: 'On foot to Vittala, then an auto · a long day · lunch before Lotus Mahal',
-				color: { light: '#d6127e', dark: '#ff5cad' },
-				stops: [
-					{ id: 'matanga-hill', time: '5:45 am' },
-					{ id: 'achyutaraya-temple-and-sule-bazaar', time: '7:45 am' },
-					{ id: 'kings-balance', time: '9:05 am' },
-					{ id: 'vittala-temple-and-the-stone-chariot', time: '9:20 am' },
-					{ id: 'lotus-mahal-and-elephant-stables', time: '1:00 pm' },
-					{ id: 'hazara-rama-temple', time: '2:25 pm' },
-					{ id: 'royal-enclosure-and-mahanavami-dibba', time: '3:20 pm' },
-					{ id: 'queens-bath', time: '5:00 pm' }
-				]
-			}
-		]
-	],
+	plans: hampiPlans,
 	essentials: [
 		{
 			title: 'Tickets',
@@ -1151,7 +1129,7 @@ const hampi: Trip = {
 			title: 'Getting around',
 			items: [
 				'Sacred Centre and riverside: on foot; no vehicle reaches the riverside trail.',
-				'Royal Centre: bicycle (₹100–200), scooter (₹300–500) or a full-day auto (₹1,200–1,800).',
+				'Royal Centre: bicycle (₹100–250), scooter (₹400–700) or a full-day auto (₹1,000–2,000).',
 				'North bank: coracle ferry behind Virupaksha, then a scooter. The last ferry is about 5:30 pm.',
 				'Vittala battery car from the parking: about ₹20–30 return.'
 			]

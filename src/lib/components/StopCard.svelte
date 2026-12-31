@@ -39,6 +39,7 @@
 			<button type="button" class="title" aria-expanded={open} onclick={ontoggle}>
 				<span class="name">{stop.name}{#if stop.hidden}<span class="tag">Hidden</span>{/if}</span>
 				<span class="meta">{showDay ? `Day ${stop.day} · ` : ''}{stop.time} · {stop.duration}</span>
+				{#if stop.travel}<span class="meta travel">Getting there: {stop.travel}</span>{/if}
 			</button>
 			<div class="actions">
 				{#if recorded}
@@ -146,6 +147,9 @@
 	.meta {
 		color: var(--soft);
 		font-size: 14px;
+	}
+	.travel {
+		display: block;
 	}
 	.tag {
 		display: inline-block;

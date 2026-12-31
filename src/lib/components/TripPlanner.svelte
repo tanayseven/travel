@@ -5,12 +5,20 @@
 	import { resolve } from '$app/paths';
 	import { narrator } from '#lib/narrator.svelte.ts';
 	import { placedStops, plansFor } from '#lib/trips/index.ts';
-	import type { PlacedStop, Trip } from '#lib/trips/types.ts';
-	import { loadLength, loadVisited, saveLength, saveVisited } from '#lib/storage.ts';
+	import type { PlacedStop, Plan, Trip } from '#lib/trips/types.ts';
+	import {
+		loadLength,
+		loadTransport,
+		loadVisited,
+		saveLength,
+		saveTransport,
+		saveVisited
+	} from '#lib/storage.ts';
 	import { recordingFor } from '#lib/recordings.ts';
 	import { canRecognise } from '#lib/recogniser.ts';
 	import PhotoFinder from './PhotoFinder.svelte';
 	import StopCard from './StopCard.svelte';
+	import TransportIcon from './TransportIcon.svelte';
 	import TripMap from './TripMap.svelte';
 
 	let { trip }: { trip: Trip } = $props();
@@ -18,7 +26,17 @@
 	const plans = $derived(plansFor(trip));
 	/** The chosen trip length in days. Unset means the full trip. */
 	let length = $state<number>();
-	const days = $derived(plans.find((plan) => plan.length === length) ?? trip.days);
+	/** The id of the chosen way to get around, for lengths that offer several. */
+	let transport = $state<string>();
+	const lengths = $derived([...new Set(plans.map((plan) => plan.days.length))]);
+	const options = $derived(
+		plans.filter((plan) => plan.days.length === (lengths.includes(length!) ? length : trip.days.length))
+	);
+	const plan = $derived(
+		options.find((option) => option.transport?.id === transport) ??
+			options.reduce((a, b) => (placedStops(b.days).length > placedStops(a.days).length ? b : a))
+	);
+	const days = $derived(plan.days);
 	const stops = $derived(placedStops(days));
 
 	/** The day on show, counted from 1. 0 means all days. */
@@ -44,9 +62,15 @@
 		selected = null;
 	}
 
-	/** A length in the link wins over the one saved in this browser. */
-	function readLength() {
-		const linked = Number(new URLSearchParams(location.search).get('days'));
+	/** The address of the current plan and day. */
+	const address = () =>
+		`?days=${days.length}${plan.transport ? `&by=${plan.transport.id}` : ''}${hashFor(day)}`;
+
+	/** Choices in the link win over those saved in this browser. */
+	function readPlan() {
+		const query = new URLSearchParams(location.search);
+		transport = query.get('by') ?? loadTransport(trip.slug);
+		const linked = Number(query.get('days'));
 		if (linked) {
 			length = linked;
 			return;
@@ -62,7 +86,14 @@
 		if (day > next) day = 1;
 		selected = null;
 		saveLength(trip.slug, next);
-		replaceState(`?days=${next}${hashFor(day)}`, {});
+		replaceState(address(), {});
+	}
+
+	function chooseTransport(id: string) {
+		transport = id;
+		selected = null;
+		saveTransport(trip.slug, id);
+		replaceState(address(), {});
 	}
 
 	function toggleSelected(id: string) {
@@ -86,15 +117,21 @@
 
 	/** Opens the stop that a photo was matched to, at the highlight if there is one. */
 	async function openMatch(stopId: string, highlight?: string) {
-		// A shorter plan can leave the stop out; the full trip has them all.
-		if (!stops.some((stop) => stop.id === stopId)) length = trip.days.length;
+		const has = (option: Plan) => placedStops(option.days).some((stop) => stop.id === stopId);
+		if (!has(plan)) {
+			// Prefer the full trip with the same transport; walkers skip a few stops.
+			const full = plans.filter((option) => option.days.length === trip.days.length && has(option));
+			const next = full.find((option) => option.transport?.id === transport) ?? full[0];
+			length = trip.days.length;
+			transport = next?.transport?.id;
+		}
 		const stop = stops.find((stop) => stop.id === stopId);
 		if (!stop) return;
 		day = stop.day;
 		hiddenOnly = false;
 		selected = stopId;
 		spotted = highlight;
-		replaceState(`?days=${days.length}${hashFor(day)}`, {});
+		replaceState(address(), {});
 		await tick();
 		const card = document.getElementById(`stop-${stopId}`);
 		(card?.querySelector('[data-spotted]') ?? card)?.scrollIntoView({
@@ -116,7 +153,7 @@
 	}
 
 	onMount(() => {
-		readLength();
+		readPlan();
 		readHash();
 		loadVisited(trip.slug, visited);
 		return narrator.start();
@@ -131,17 +168,34 @@
 			<a class="back" href={resolve('/')}>← All trips</a>
 			<h1>{trip.name} trip planner</h1>
 			<p>{trip.description} Pick a day, tap a stop for its story, and tick it off as you go.</p>
-			{#if plans.length > 1}
+			{#if lengths.length > 1}
 				<div class="lengths" role="group" aria-label="Trip length">
-					{#each plans as plan (plan.length)}
+					{#each lengths as count (count)}
 						<button
 							type="button"
-							aria-pressed={plan.length === days.length}
-							onclick={() => chooseLength(plan.length)}
+							aria-pressed={count === days.length}
+							onclick={() => chooseLength(count)}
 						>
-							{plan.length} days
+							{count} {count === 1 ? 'day' : 'days'}
 						</button>
 					{/each}
+				</div>
+			{/if}
+			{#if options.length > 1}
+				<div class="transport">
+					<span id="transport-label">Getting around</span>
+					<div class="lengths" role="group" aria-labelledby="transport-label">
+						{#each options as option (option.transport?.id)}
+							<button
+								type="button"
+								aria-pressed={option === plan}
+								onclick={() => chooseTransport(option.transport!.id)}
+							>
+								<TransportIcon id={option.transport!.id} />
+								{option.transport!.name}
+							</button>
+						{/each}
+					</div>
 				</div>
 			{/if}
 		</div>
@@ -242,12 +296,37 @@
 		border-radius: 8px;
 		overflow: hidden;
 	}
+	.transport {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 12px;
+		margin-top: 14px;
+		font-weight: 600;
+	}
+	.transport .lengths {
+		margin-top: 0;
+	}
 	.lengths button {
 		min-height: 44px;
 		padding: 0 16px;
 		border: 0;
 		background: none;
 		font-weight: 600;
+	}
+	.transport .lengths button {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 0 12px;
+	}
+	@media (max-width: 480px) {
+		.transport .lengths button {
+			flex-direction: column;
+			gap: 2px;
+			padding-block: 6px;
+			white-space: nowrap;
+		}
 	}
 	.lengths button:focus-visible {
 		outline-offset: -4px;
