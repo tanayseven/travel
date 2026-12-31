@@ -63,7 +63,13 @@
 </script>
 
 <div class="finder">
-	<button type="button" class="main" onclick={() => input.click()}>Identify a photo</button>
+	<button type="button" class="main" onclick={() => input.click()}>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path d="M4 7.5h3.5l1.5-2.5h6l1.5 2.5H20a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
+			<circle cx="12" cy="13" r="3.5" />
+		</svg>
+		Identify a photo
+	</button>
 	<span>
 		Find out what you are looking at. Your photo stays on your device. The first one downloads
 		{DOWNLOAD_MB} MB.
@@ -138,6 +144,19 @@
 	.actions .main {
 		background: var(--ink);
 		color: var(--land);
+	}
+	.finder .main {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+	svg {
+		width: 22px;
+		height: 22px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linejoin: round;
 	}
 	dialog {
 		width: min(440px, calc(100% - 32px));
