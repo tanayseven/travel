@@ -4,6 +4,7 @@
 	import StopGuide from './StopGuide.svelte';
 
 	interface Props {
+		tripSlug: string;
 		stop: PlacedStop;
 		/** Whether there is audio for the stop. */
 		recorded: boolean;
@@ -16,7 +17,7 @@
 		onlisten: () => void;
 	}
 
-	let { stop, recorded, showDay, open, visited, ontoggle, onvisit, onlisten }: Props = $props();
+	let { tripSlug, stop, recorded, showDay, open, visited, ontoggle, onvisit, onlisten }: Props = $props();
 
 	const listening = $derived(narrator.stopId === stop.id);
 	const listenLabel = $derived(!listening || narrator.failed ? 'Listen' : narrator.playing ? 'Pause' : 'Resume');
@@ -60,7 +61,7 @@
 		</button>
 	</div>
 	{#if open}
-		<StopGuide {stop} {recorded} />
+		<StopGuide {tripSlug} {stop} {recorded} />
 	{/if}
 </li>
 

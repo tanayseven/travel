@@ -1,3 +1,21 @@
+export interface Highlight {
+	name: string;
+	detail: string;
+}
+
+export interface Photo {
+	/** File name in static/photos/<trip slug>/. */
+	file: string;
+	width: number;
+	height: number;
+	/** What the picture shows, also used as its alternative text. */
+	caption: string;
+	/** Photographer or source. */
+	credit: string;
+	/** The page the photo came from, which states its licence. */
+	source: string;
+}
+
 export interface Stop {
 	/** Unique within the trip. Visited ticks are saved against it, so keep it stable. */
 	id: string;
@@ -13,6 +31,10 @@ export interface Stop {
 	description: string;
 	/** The longer guide, one entry per paragraph. It follows the description, so it need not repeat it. */
 	guide?: string[];
+	/** What to look for, point by point. Shown but not read aloud. */
+	highlights?: Highlight[];
+	/** Only use photos that are in the public domain or CC0. */
+	photos?: Photo[];
 	tip?: string;
 }
 

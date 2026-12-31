@@ -54,3 +54,19 @@ export function saveRate(rate: number) {
 		// The speed still applies until the page is closed.
 	}
 }
+
+export function privacyNoticeSeen(): boolean {
+	try {
+		return localStorage.getItem('privacy-notice-seen') !== null;
+	} catch {
+		return false;
+	}
+}
+
+export function savePrivacyNoticeSeen() {
+	try {
+		localStorage.setItem('privacy-notice-seen', '1');
+	} catch {
+		// The notice will show again next time.
+	}
+}

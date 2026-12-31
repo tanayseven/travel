@@ -159,6 +159,7 @@
 		<ol>
 			{#each visible as stop (stop.id)}
 				<StopCard
+					tripSlug={trip.slug}
 					{stop}
 					recorded={!!recordingFor(trip.slug, stop.id)}
 					showDay={day === 0}

@@ -20,6 +20,7 @@ const trip: Trip = {
 					lat: 0,
 					lng: 0,
 					description: 'What it is and why it is worth seeing.',
+					highlights: [{ name: 'Something to spot', detail: 'Where it is or what it shows.' }],
 					guide: ['The longer story, which is also read aloud.', 'A second paragraph.'],
 					tip: 'Something practical.'
 				}

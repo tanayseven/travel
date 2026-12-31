@@ -1,10 +1,12 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
+	import type { AssetPath } from '$app/types';
 	import { onDestroy } from 'svelte';
 	import { paragraphsOf } from '#lib/narration.ts';
 	import { narrator } from '#lib/narrator.svelte.ts';
 	import type { PlacedStop } from '#lib/trips/types.ts';
 
-	let { stop, recorded }: { stop: PlacedStop; recorded: boolean } = $props();
+	let { tripSlug, stop, recorded }: { tripSlug: string; stop: PlacedStop; recorded: boolean } = $props();
 
 	const paragraphs = $derived(paragraphsOf(stop));
 	const active = $derived(narrator.stopId === stop.id);
@@ -31,6 +33,19 @@
 		</div>
 	{/if}
 
+	{#each stop.photos ?? [] as { file, width, height, caption, credit, source } (file)}
+		<figure>
+			<img
+				src={asset(`photos/${tripSlug}/${file}` as AssetPath)}
+				{width}
+				{height}
+				alt={caption}
+				loading="lazy"
+			/>
+			<figcaption>{caption} <a href={source}>{credit}, public domain</a></figcaption>
+		</figure>
+	{/each}
+
 	{#each paragraphs as { kind, sentences }, i (i)}
 		<p class={kind}>
 			{#each sentences as { index, text } (index)}<span
@@ -38,6 +53,15 @@
 				>{/each}
 		</p>
 	{/each}
+
+	{#if stop.highlights}
+		<h3>What to see</h3>
+		<ul>
+			{#each stop.highlights as { name, detail } (name)}
+				<li><strong>{name}:</strong> {detail}</li>
+			{/each}
+		</ul>
+	{/if}
 </div>
 
 <style>
@@ -71,6 +95,38 @@
 	p {
 		margin: 0 0 10px;
 		max-width: 65ch;
+	}
+	figure {
+		margin: 0 0 14px;
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 420px;
+		object-fit: cover;
+		border-radius: 8px;
+		background: var(--line);
+	}
+	figcaption {
+		margin-top: 4px;
+		color: var(--soft);
+		font-size: 13px;
+	}
+	figcaption a {
+		color: inherit;
+	}
+	h3 {
+		margin: 16px 0 8px;
+		font-size: 17px;
+	}
+	ul {
+		margin: 0;
+		padding-left: 18px;
+		max-width: 65ch;
+	}
+	li {
+		margin-bottom: 6px;
 	}
 	.summary {
 		font-weight: 600;

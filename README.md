@@ -25,6 +25,8 @@ The matching npm scripts (`npm run dev` and so on) work too.
 
 The trip then appears on the home page and at `/trips/<slug>/`. Link to one day with `#day-2`, or to every day with `#all`.
 
+`highlights` are the "What to see" points. `photos` live in `static/photos/<slug>/`; use only public domain or CC0 pictures, resized to about 1200 px, and record where each came from.
+
 Give each stop a `guide` for the longer text, then record it:
 
 ```sh
