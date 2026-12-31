@@ -6,17 +6,23 @@
 	import { narrator } from '#lib/narrator.svelte.ts';
 	import { placedStops, plansFor } from '#lib/trips/index.ts';
 	import type { PlacedStop, Plan, Trip } from '#lib/trips/types.ts';
+	import { addStop, choiceOf, schedule, startingChoice, type Choice, type Pace } from '#lib/schedule.ts';
 	import {
+		loadChoices,
 		loadLength,
+		loadPace,
 		loadTransport,
 		loadVisited,
+		saveChoices,
 		saveLength,
+		savePace,
 		saveTransport,
 		saveVisited
 	} from '#lib/storage.ts';
 	import { recordingFor } from '#lib/recordings.ts';
 	import { canRecognise } from '#lib/recogniser.ts';
 	import PhotoFinder from './PhotoFinder.svelte';
+	import PlanEditor from './PlanEditor.svelte';
 	import StopCard from './StopCard.svelte';
 	import TransportIcon from './TransportIcon.svelte';
 	import TripMap from './TripMap.svelte';
@@ -36,7 +42,21 @@
 		options.find((option) => option.transport?.id === transport) ??
 			options.reduce((a, b) => (placedStops(b.days).length > placedStops(a.days).length ? b : a))
 	);
-	const days = $derived(plan.days);
+
+	let pace = $state<Pace>('relaxed');
+	/** The reader's own stops, by kind of plan. */
+	let choices = $state.raw<Record<string, Choice>>({});
+	let editing = $state(false);
+	/** Shows the prepared plan for a moment, without losing the reader's own. */
+	let setAside = $state(false);
+	const kind = $derived(`${plan.days.length}-${plan.transport?.id}-${pace}`);
+	const own = $derived(setAside ? undefined : choices[kind]);
+	const choice = $derived(own ?? (trip.rules ? startingChoice(trip, plan, pace) : choiceOf(plan)));
+	/** Prepared plans are shown as written. Anything else is timed here. */
+	const scheduled = $derived(
+		trip.rules && (own || pace === 'packed') ? schedule(trip, plan, choice, pace) : undefined
+	);
+	const days = $derived(scheduled?.days ?? plan.days);
 	const stops = $derived(placedStops(days));
 
 	/** The day on show, counted from 1. 0 means all days. */
@@ -51,6 +71,13 @@
 	const visible = $derived(
 		stops.filter((stop) => (day === 0 || stop.day === day) && (!hiddenOnly || stop.hidden))
 	);
+	const warnings = $derived(
+		(scheduled?.reports ?? []).flatMap((report, i) =>
+			day === 0 || day === i + 1
+				? report.warnings.map((text) => (day === 0 && days.length > 1 ? `Day ${i + 1}: ${text}` : text))
+				: []
+		)
+	);
 	const done = $derived(stops.filter((stop) => visited.has(stop.id)).length);
 
 	const hashFor = (d: number) => (d === 0 ? '#all' : `#day-${d}`);
@@ -64,13 +91,21 @@
 
 	/** The address of the current plan and day. */
 	const address = () =>
-		`?days=${days.length}${plan.transport ? `&by=${plan.transport.id}` : ''}${hashFor(day)}`;
+		[
+			`?days=${days.length}`,
+			plan.transport ? `&by=${plan.transport.id}` : '',
+			pace === 'packed' ? '&pace=packed' : '',
+			hashFor(day)
+		].join('');
 
 	/** Choices in the link win over those saved in this browser. */
 	function readPlan() {
 		const query = new URLSearchParams(location.search);
 		transport = query.get('by') ?? loadTransport(trip.slug);
 		const linked = Number(query.get('days'));
+		// A link without a pace means the relaxed one.
+		const chosen = query.get('pace') ?? (linked ? 'relaxed' : loadPace(trip.slug));
+		if (trip.rules && chosen === 'packed') pace = 'packed';
 		if (linked) {
 			length = linked;
 			return;
@@ -82,6 +117,7 @@
 	}
 
 	function chooseLength(next: number) {
+		setAside = false;
 		length = next;
 		if (day > next) day = 1;
 		selected = null;
@@ -90,10 +126,39 @@
 	}
 
 	function chooseTransport(id: string) {
+		setAside = false;
 		transport = id;
 		selected = null;
 		saveTransport(trip.slug, id);
 		replaceState(address(), {});
+	}
+
+	function choosePace(next: Pace) {
+		setAside = false;
+		pace = next;
+		selected = null;
+		savePace(trip.slug, next);
+		replaceState(address(), {});
+	}
+
+	/** Keeps the reader's stops for this kind of plan, or goes back to the prepared ones. */
+	function saveChoice(next: Choice | undefined) {
+		setAside = false;
+		const { [kind]: _, ...others } = choices;
+		choices = next ? { ...others, [kind]: next } : others;
+		saveChoices(trip.slug, choices);
+	}
+
+	const without = (id: string) => choice.map((ids) => ids.filter((other) => other !== id));
+
+	function removeStop(id: string) {
+		if (narrator.stopId === id) narrator.stop();
+		if (selected === id) selected = null;
+		saveChoice(without(id));
+	}
+
+	function moveStop(id: string, to: number) {
+		saveChoice(addStop(trip, plan, without(id), pace, id, to - 1).choice);
 	}
 
 	function toggleSelected(id: string) {
@@ -117,8 +182,14 @@
 
 	/** Opens the stop that a photo was matched to, at the highlight if there is one. */
 	async function openMatch(stopId: string, highlight?: string) {
+		// The reader may have removed the stop: then show the prepared plan.
+		if (!stops.some((stop) => stop.id === stopId)) {
+			setAside = true;
+			editing = false;
+			pace = 'relaxed';
+		}
 		const has = (option: Plan) => placedStops(option.days).some((stop) => stop.id === stopId);
-		if (!has(plan)) {
+		if (!stops.some((stop) => stop.id === stopId) && !has(plan)) {
 			// Prefer the full trip with the same transport; walkers skip a few stops.
 			const full = plans.filter((option) => option.days.length === trip.days.length && has(option));
 			const next = full.find((option) => option.transport?.id === transport) ?? full[0];
@@ -153,6 +224,7 @@
 	}
 
 	onMount(() => {
+		choices = loadChoices(trip.slug);
 		readPlan();
 		readHash();
 		loadVisited(trip.slug, visited);
@@ -198,6 +270,22 @@
 					</div>
 				</div>
 			{/if}
+			{#if trip.rules}
+				<div class="transport">
+					<span id="pace-label">Pace</span>
+					<div class="lengths" role="group" aria-labelledby="pace-label">
+						<button
+							type="button"
+							aria-pressed={pace === 'relaxed'}
+							onclick={() => choosePace('relaxed')}>Relaxed</button
+						>
+						<button type="button" aria-pressed={pace === 'packed'} onclick={() => choosePace('packed')}
+							>Packed</button
+						>
+					</div>
+					{#if pace === 'packed'}<small>Shorter visits, and more stops where they fit</small>{/if}
+				</div>
+			{/if}
 		</div>
 		<div class="progress">
 			<div><b>{done}</b> / {stops.length} visited</div>
@@ -238,6 +326,30 @@
 		{#if canRecognise(trip.slug)}
 			<PhotoFinder tripSlug={trip.slug} stops={placedStops(trip.days)} onpick={openMatch} />
 		{/if}
+		{#if trip.rules}
+			<div class="tools">
+				{#if setAside && choices[`${plan.days.length}-${plan.transport?.id}-${pace}`]}
+					<span>This is the prepared plan.</span>
+					<button type="button" onclick={() => (setAside = false)}>Back to my stops</button>
+				{:else}
+					<button type="button" aria-expanded={editing} onclick={() => (editing = !editing)}>
+						{editing ? 'Done' : 'Customize stops'}
+					</button>
+					{#if own}
+						<button type="button" onclick={() => saveChoice(undefined)}>Reset</button>
+						<span>Your own stops, saved in this browser.</span>
+					{/if}
+				{/if}
+			</div>
+			<div role="status">
+				{#if warnings.length}
+					<ul class="warnings">
+						{#each warnings as warning (warning)}<li>{warning}</li>{/each}
+						{#if pace === 'relaxed'}<li>The Packed pace has shorter visits, so more fits.</li>{/if}
+					</ul>
+				{/if}
+			</div>
+		{/if}
 		<ol>
 			{#each visible as stop (stop.id)}
 				<StopCard
@@ -251,11 +363,21 @@
 					ontoggle={() => toggleSelected(stop.id)}
 					onvisit={() => toggleVisited(stop.id)}
 					onlisten={() => listen(stop)}
+					edit={editing
+						? {
+								days: days.length,
+								onremove: () => removeStop(stop.id),
+								onmove: (to) => moveStop(stop.id, to)
+							}
+						: undefined}
 				/>
 			{:else}
 				<li class="empty">{hiddenOnly ? 'No hidden spots here.' : 'No stops yet.'}</li>
 			{/each}
 		</ol>
+		{#if editing}
+			<PlanEditor {trip} {plan} {choice} {pace} onadd={saveChoice} />
+		{/if}
 	</section>
 </main>
 
@@ -323,6 +445,7 @@
 	@media (max-width: 480px) {
 		.transport .lengths button {
 			flex-direction: column;
+			justify-content: center;
 			gap: 2px;
 			padding-block: 6px;
 			white-space: nowrap;
@@ -473,6 +596,30 @@
 		display: grid;
 		gap: 10px;
 	}
+	.tools {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+		margin-bottom: 14px;
+		color: var(--soft);
+		font-size: 14px;
+	}
+	.tools button {
+		min-height: 44px;
+		padding: 0 18px;
+		border: 2px solid var(--ink);
+		border-radius: 22px;
+		background: none;
+		color: var(--ink);
+		font-weight: 600;
+	}
+	.warnings {
+		margin: 0 0 14px;
+		padding: 10px 14px 10px 30px;
+		border: 2px solid var(--mag);
+		border-radius: 8px;
+	}
 	.empty {
 		padding: 20px 0;
 		color: var(--soft);
@@ -490,7 +637,7 @@
 		padding-block: 32px;
 	}
 	.essentials h2,
-	small {
+	.essentials small {
 		grid-column: 1 / -1;
 	}
 	.essentials h2 {
@@ -508,7 +655,7 @@
 	.essentials li {
 		margin-bottom: 6px;
 	}
-	small {
+	.essentials small {
 		opacity: 0.75;
 		font-size: 13px;
 	}

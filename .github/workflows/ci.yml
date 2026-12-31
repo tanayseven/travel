@@ -27,6 +27,9 @@ jobs:
       - name: Type-check
         run: npm run check
 
+      - name: Test the scheduler
+        run: npm test
+
       - name: Check that recordings match the text
         run: node scripts/narrate.mjs --check
 

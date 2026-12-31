@@ -1,4 +1,5 @@
 import { hampiPlans } from './_hampi-plans.ts';
+import { hampiRules } from './_hampi-rules.ts';
 import type { Trip } from './types.ts';
 
 const hampi: Trip = {
@@ -1115,6 +1116,7 @@ const hampi: Trip = {
 		}
 	],
 	plans: hampiPlans,
+	rules: hampiRules,
 	essentials: [
 		{
 			title: 'Tickets',

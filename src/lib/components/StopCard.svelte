@@ -17,9 +17,16 @@
 		ontoggle: () => void;
 		onvisit: () => void;
 		onlisten: () => void;
+		/** Set while the reader is choosing stops. */
+		edit?: {
+			/** The number of days that the stop could be on. */
+			days: number;
+			onremove: () => void;
+			onmove: (day: number) => void;
+		};
 	}
 
-	let { tripSlug, stop, recorded, showDay, open, spotted, visited, ontoggle, onvisit, onlisten }: Props = $props();
+	let { tripSlug, stop, recorded, showDay, open, spotted, visited, ontoggle, onvisit, onlisten, edit }: Props = $props();
 
 	const listening = $derived(narrator.stopId === stop.id);
 	const listenLabel = $derived(!listening || narrator.failed ? 'Listen' : narrator.playing ? 'Pause' : 'Resume');
@@ -63,6 +70,23 @@
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
 		</button>
 	</div>
+	{#if edit}
+		<div class="edit">
+			<button type="button" aria-label="Remove {stop.name}" onclick={edit.onremove}>Remove</button>
+			{#if edit.days > 1}
+				<label>
+					Day
+					<select
+						aria-label="Day for {stop.name}"
+						value={stop.day}
+						onchange={(event) => edit.onmove(Number(event.currentTarget.value))}
+					>
+						{#each { length: edit.days }, i (i)}<option value={i + 1}>{i + 1}</option>{/each}
+					</select>
+				</label>
+			{/if}
+		</div>
+	{/if}
 	{#if open}
 		<StopGuide {tripSlug} {stop} {recorded} {spotted} />
 	{/if}
@@ -150,6 +174,25 @@
 	}
 	.travel {
 		display: block;
+	}
+	.edit {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 16px;
+		padding: 0 12px 12px 56px;
+		font-size: 14px;
+		font-weight: 600;
+	}
+	.edit button,
+	.edit select {
+		min-height: 44px;
+		padding: 0 14px;
+		border: 2px solid var(--line);
+		border-radius: 8px;
+		background: var(--card);
+		color: var(--ink);
+		font: inherit;
 	}
 	.tag {
 		display: inline-block;

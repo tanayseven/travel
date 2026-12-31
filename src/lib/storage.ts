@@ -55,6 +55,45 @@ export function saveTransport(slug: string, id: string) {
 	}
 }
 
+/** The pace last chosen in this browser. */
+export function loadPace(slug: string): string | undefined {
+	try {
+		return localStorage.getItem(`pace:${slug}`) ?? undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+export function savePace(slug: string, pace: string) {
+	try {
+		localStorage.setItem(`pace:${slug}`, pace);
+	} catch {
+		// The choice is still in the URL.
+	}
+}
+
+/** The reader's own stops: for each kind of plan, one list of stop ids per day. */
+export function loadChoices(slug: string): Record<string, string[][]> {
+	try {
+		const saved: unknown = JSON.parse(localStorage.getItem(`stops:${slug}`) ?? '{}');
+		if (typeof saved !== 'object' || saved === null) return {};
+		const isChoice = (value: unknown) =>
+			Array.isArray(value) &&
+			value.every((day) => Array.isArray(day) && day.every((id) => typeof id === 'string'));
+		return Object.fromEntries(Object.entries(saved).filter(([, value]) => isChoice(value)));
+	} catch {
+		return {};
+	}
+}
+
+export function saveChoices(slug: string, choices: Record<string, string[][]>) {
+	try {
+		localStorage.setItem(`stops:${slug}`, JSON.stringify(choices));
+	} catch {
+		// The changes still apply until the page is closed.
+	}
+}
+
 /** The narration speed last chosen in this browser. */
 export function loadRate(): number | undefined {
 	try {

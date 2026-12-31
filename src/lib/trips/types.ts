@@ -86,6 +86,8 @@ export interface Trip {
 	 * most stops is the default. The full trip is added unless there are plans of its length.
 	 */
 	plans?: (PlanDays | { transport: Transport; days: PlanDays })[];
+	/** What the site needs to work out plans of the reader's own. Without it, plans are fixed. */
+	rules?: Rules;
 	/** "Before you go" lists. */
 	essentials: { title: string; items: string[] }[];
 	note?: string;
@@ -96,4 +98,52 @@ export interface PlacedStop extends Stop {
 	day: number;
 	position: number;
 	color: Day['color'];
+}
+
+/** Times of day are in minutes after midnight, and lengths of time in minutes. */
+export interface StopFacts {
+	/** A short visit, for packed days. */
+	quick: number;
+	/** The place where vehicles must stop. The rest is on foot. */
+	from?: string;
+	/** Minutes from the parking by shuttle, instead of on foot. */
+	shuttle?: number;
+	/** When the day starts here, arrive at this time for the sunrise. */
+	sunrise?: number;
+	/** A good place to stay until after sunset. */
+	sunset?: boolean;
+	/** Opening and closing time. */
+	hours?: [number, number];
+	/** Whether it is across the river from the base. */
+	across?: boolean;
+}
+
+export interface Costs {
+	/** For a day with only a few hours of hire. */
+	short: string;
+	day: string;
+	/** For a day that crosses the river by road. */
+	far: string;
+	/** For a day spent wholly across the river, with a vehicle hired there. */
+	across: string;
+}
+
+export interface Rules {
+	/** Distances in kilometres, from scripts/measure-routes.mjs. */
+	routes: { places: string[]; walk: (number | null)[][]; road: (number | null)[][] };
+	/** Where every day starts and ends. */
+	base: string;
+	baseName: string;
+	/** Speeds in km/h, by transport id. Walking is always possible. */
+	speeds: Record<string, number>;
+	/** Places to eat lunch, with their names. */
+	food: Record<string, string>;
+	ferries: { near: string; far: string; name: string }[];
+	ferryHours: [number, number];
+	/** When it gets dark. */
+	sunset: number;
+	stops: Record<string, StopFacts>;
+	/** The order in which packed days try to fit in more stops. */
+	fill: string[];
+	costs: Record<string, Costs>;
 }

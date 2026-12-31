@@ -37,6 +37,17 @@ This reads the description, guide and tip aloud with [Piper](https://github.com/
 
 To offer other versions of a trip, add `plans`. Each plan reuses whole days or regroups existing stops with new times, and a stop can have its own `duration` and a `travel` line saying how to get there. Plans of the same length need a `transport` each. `_hampi-plans.ts` has plans for one to four days, on foot, by scooter and by auto. Readers switch between them on the trip page, and `?days=2&by=auto` links to one directly.
 
+## Pace and own stops
+
+A trip with `rules` gets a pace switch and a "Customize stops" button. `src/lib/schedule.ts` works out times, distances, costs and warnings in the browser. `_hampi-rules.ts` holds what it needs: short visit lengths, opening hours, parking, ferries, costs and the order in which packed days add stops. Relaxed plans are shown as written until the reader changes them.
+
+Distances are measured beforehand. After adding or moving a stop, update `scripts/route-points/<slug>.json` and run:
+
+```sh
+node scripts/measure-routes.mjs <slug>
+npm test
+```
+
 ## Photo recogniser
 
 "Identify a photo" matches a picture to a stop, and often to one of its highlights, without uploading it. The browser downloads the [DINOv2-small](https://huggingface.co/facebook/dinov2-small) model (Apache 2.0, [ONNX copy](https://huggingface.co/onnx-community/dinov2-small)) and ONNX Runtime (MIT) from `static/recogniser/`, about 24 MB in all, when the first photo is chosen.
