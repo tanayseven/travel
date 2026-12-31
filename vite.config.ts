@@ -15,6 +15,13 @@ export default defineConfig({
 
 			// Links such as #day-2 choose a view of the trip page; they are not element ids.
 			prerender: { handleMissingId: 'ignore' }
-		})
+		}),
+		{
+			// The photo recogniser loads a compressed copy from static/recogniser instead.
+			name: 'drop-unused-wasm',
+			generateBundle(_, bundle) {
+				for (const file in bundle) if (/ort-wasm.*\.wasm$/.test(file)) delete bundle[file];
+			}
+		}
 	]
 });

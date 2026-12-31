@@ -32,6 +32,12 @@
 	</ul>
 	<p>None of this is sent to us or anyone else. Clearing this site’s data in your browser removes it.</p>
 
+	<h2>Photos you identify</h2>
+	<p>
+		“Identify a photo” works entirely in your browser. Your photo is not uploaded or saved. The
+		first time you use it, your browser downloads the recogniser from this site.
+	</p>
+
 	<h2>Other services</h2>
 	<ul>
 		<li>

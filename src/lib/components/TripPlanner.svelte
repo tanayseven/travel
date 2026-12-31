@@ -8,6 +8,8 @@
 	import type { PlacedStop, Trip } from '#lib/trips/types.ts';
 	import { loadLength, loadVisited, saveLength, saveVisited } from '#lib/storage.ts';
 	import { recordingFor } from '#lib/recordings.ts';
+	import { canRecognise } from '#lib/recogniser.ts';
+	import PhotoFinder from './PhotoFinder.svelte';
 	import StopCard from './StopCard.svelte';
 	import TripMap from './TripMap.svelte';
 
@@ -23,6 +25,8 @@
 	let day = $state(1);
 	let hiddenOnly = $state(false);
 	let selected = $state<string | null>(null);
+	/** The highlight of the selected stop that a photo was matched to. */
+	let spotted = $state<string>();
 	const visited = new SvelteSet<string>();
 
 	const current = $derived(day === 0 ? undefined : days[day - 1]);
@@ -63,6 +67,7 @@
 
 	function toggleSelected(id: string) {
 		selected = selected === id ? null : id;
+		spotted = undefined;
 	}
 
 	async function pickOnMap(stop: PlacedStop) {
@@ -79,9 +84,29 @@
 		}
 	}
 
+	/** Opens the stop that a photo was matched to, at the highlight if there is one. */
+	async function openMatch(stopId: string, highlight?: string) {
+		// A shorter plan can leave the stop out; the full trip has them all.
+		if (!stops.some((stop) => stop.id === stopId)) length = trip.days.length;
+		const stop = stops.find((stop) => stop.id === stopId);
+		if (!stop) return;
+		day = stop.day;
+		hiddenOnly = false;
+		selected = stopId;
+		spotted = highlight;
+		replaceState(`?days=${days.length}${hashFor(day)}`, {});
+		await tick();
+		const card = document.getElementById(`stop-${stopId}`);
+		(card?.querySelector('[data-spotted]') ?? card)?.scrollIntoView({
+			block: highlight ? 'center' : 'start',
+			behavior: 'smooth'
+		});
+	}
+
 	function listen(stop: PlacedStop) {
 		// Play within the tap itself: phones refuse to start audio any later.
 		narrator.toggle(trip.slug, stop);
+		if (selected !== stop.id) spotted = undefined;
 		selected = stop.id;
 	}
 
@@ -156,6 +181,9 @@
 			</div>
 			<label><input type="checkbox" bind:checked={hiddenOnly} /> Hidden spots only</label>
 		</div>
+		{#if canRecognise(trip.slug)}
+			<PhotoFinder tripSlug={trip.slug} stops={placedStops(trip.days)} onpick={openMatch} />
+		{/if}
 		<ol>
 			{#each visible as stop (stop.id)}
 				<StopCard
@@ -164,6 +192,7 @@
 					recorded={!!recordingFor(trip.slug, stop.id)}
 					showDay={day === 0}
 					open={selected === stop.id}
+					spotted={selected === stop.id ? spotted : undefined}
 					visited={visited.has(stop.id)}
 					ontoggle={() => toggleSelected(stop.id)}
 					onvisit={() => toggleVisited(stop.id)}

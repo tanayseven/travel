@@ -37,6 +37,24 @@ This reads the description, guide and tip aloud with [Piper](https://github.com/
 
 To offer shorter versions of a trip, add `shorterPlans`. Each plan reuses whole days or regroups existing stops with new times; `hampi.ts` has a 3-day and a 2-day example. Readers switch between them on the trip page, and `?days=2` links to one directly.
 
+## Photo recogniser
+
+"Identify a photo" matches a picture to a stop, and often to one of its highlights, without uploading it. The browser downloads the [DINOv2-small](https://huggingface.co/facebook/dinov2-small) model (Apache 2.0, [ONNX copy](https://huggingface.co/onnx-community/dinov2-small)) and ONNX Runtime (MIT) from `static/recogniser/`, about 24 MB in all, when the first photo is chosen.
+
+What it knows about a trip is in `src/lib/recognition/<slug>.json`; a trip without that file has no button. To teach it, list photos in `scripts/reference-photos/<slug>.json` and run:
+
+```sh
+node scripts/learn-photos.mjs <slug>
+```
+
+This also prints how often each stop is recognised in photos by people it has not learned from. The reference photos are from Wikimedia Commons and are not published here; the list credits each one. Give each stop several photos, by different people.
+
+After upgrading `onnxruntime-web`, compress its runtime again, under the new version number:
+
+```sh
+gzip -9nc node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm > static/recogniser/ort-<version>.wasm.gz
+```
+
 ## Layout
 
 ```

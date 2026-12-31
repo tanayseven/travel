@@ -11,13 +11,15 @@
 		/** Number and label the stop by day instead of by its position in the day. */
 		showDay: boolean;
 		open: boolean;
+		/** The highlight to point out, by name. */
+		spotted?: string;
 		visited: boolean;
 		ontoggle: () => void;
 		onvisit: () => void;
 		onlisten: () => void;
 	}
 
-	let { tripSlug, stop, recorded, showDay, open, visited, ontoggle, onvisit, onlisten }: Props = $props();
+	let { tripSlug, stop, recorded, showDay, open, spotted, visited, ontoggle, onvisit, onlisten }: Props = $props();
 
 	const listening = $derived(narrator.stopId === stop.id);
 	const listenLabel = $derived(!listening || narrator.failed ? 'Listen' : narrator.playing ? 'Pause' : 'Resume');
@@ -61,7 +63,7 @@
 		</button>
 	</div>
 	{#if open}
-		<StopGuide {tripSlug} {stop} {recorded} />
+		<StopGuide {tripSlug} {stop} {recorded} {spotted} />
 	{/if}
 </li>
 

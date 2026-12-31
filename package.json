@@ -19,6 +19,7 @@
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@types/leaflet": "^1.9.23",
+		"sharp": "^0.35.6",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"typescript": "^6.0.3",
@@ -26,6 +27,7 @@
 	},
 	"dependencies": {
 		"@fontsource-variable/overpass": "^6.0.1",
-		"leaflet": "^1.9.4"
+		"leaflet": "^1.9.4",
+		"onnxruntime-web": "1.31.1"
 	}
 }

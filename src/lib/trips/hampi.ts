@@ -481,6 +481,17 @@ const hampi: Trip = {
 						{ name: 'Twelve monkeys', detail: 'Carved in a ring round the diagram.' },
 						{ name: 'River view', detail: 'From the boulders beside the shrine.' }
 					],
+					photos: [
+						{
+							file: 'yantrodharaka-anjaneya-hanuman-1945.jpg',
+							width: 500,
+							height: 500,
+							caption: 'Hanuman inside the yantra, ringed by monkeys, in 1945.',
+							credit: 'Deccan History Conference',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Yantrodharaka_Hanuman_at_Hampi.jpg'
+						}
+					],
 					tip: 'Short scramble; fine river view.'
 				},
 				{

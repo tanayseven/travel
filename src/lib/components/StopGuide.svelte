@@ -6,7 +6,15 @@
 	import { narrator } from '#lib/narrator.svelte.ts';
 	import type { PlacedStop } from '#lib/trips/types.ts';
 
-	let { tripSlug, stop, recorded }: { tripSlug: string; stop: PlacedStop; recorded: boolean } = $props();
+	interface Props {
+		tripSlug: string;
+		stop: PlacedStop;
+		recorded: boolean;
+		/** The highlight to point out, by name. */
+		spotted?: string;
+	}
+
+	let { tripSlug, stop, recorded, spotted }: Props = $props();
 
 	const paragraphs = $derived(paragraphsOf(stop));
 	const active = $derived(narrator.stopId === stop.id);
@@ -58,7 +66,7 @@
 		<h3>What to see</h3>
 		<ul>
 			{#each stop.highlights as { name, detail } (name)}
-				<li><strong>{name}:</strong> {detail}</li>
+				<li data-spotted={name === spotted || undefined}><strong>{name}:</strong> {detail}</li>
 			{/each}
 		</ul>
 	{/if}
@@ -127,6 +135,11 @@
 	}
 	li {
 		margin-bottom: 6px;
+	}
+	[data-spotted] {
+		padding: 6px 8px;
+		border-radius: 6px;
+		background: color-mix(in srgb, var(--c) 28%, transparent);
 	}
 	.summary {
 		font-weight: 600;
