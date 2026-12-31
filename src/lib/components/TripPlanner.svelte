@@ -7,15 +7,18 @@
 	import { placedStops, plansFor } from '#lib/trips/index.ts';
 	import type { PlacedStop, Plan, Trip } from '#lib/trips/types.ts';
 	import { addStop, choiceOf, schedule, startingChoice, type Choice, type Pace } from '#lib/schedule.ts';
+	import { dateOf, dayName, weekdaysOf } from '#lib/time.ts';
 	import {
 		loadChoices,
 		loadLength,
 		loadPace,
+		loadStart,
 		loadTransport,
 		loadVisited,
 		saveChoices,
 		saveLength,
 		savePace,
+		saveStart,
 		saveTransport,
 		saveVisited
 	} from '#lib/storage.ts';
@@ -59,6 +62,9 @@
 	const days = $derived(scheduled?.days ?? plan.days);
 	const stops = $derived(placedStops(days));
 
+	/** The date of the first day, or empty. Only needed to spot closing days. */
+	let start = $state('');
+
 	/** The day on show, counted from 1. 0 means all days. */
 	let day = $state(1);
 	let hiddenOnly = $state(false);
@@ -77,6 +83,18 @@
 				? report.warnings.map((text) => (day === 0 && days.length > 1 ? `Day ${i + 1}: ${text}` : text))
 				: []
 		)
+	);
+	const dates = $derived(days.map((_, i) => dateOf(start, i + 1)));
+	/** Visits that fall on a day when the place is closed, on any day of the plan. */
+	const closures = $derived(
+		stops.flatMap((stop) => {
+			const date = dates[stop.day - 1];
+			if (!date || !stop.closed?.includes(date.getUTCDay())) return [];
+			const fix = days.length > 1 ? 'Move it to another day, or remove it' : 'Remove it, or change the date';
+			return [
+				`${stop.name} is closed on ${weekdaysOf(stop.closed)}, and Day ${stop.day} is ${dayName(date)}. ${fix}.`
+			];
+		})
 	);
 	const done = $derived(stops.filter((stop) => visited.has(stop.id)).length);
 
@@ -225,6 +243,7 @@
 
 	onMount(() => {
 		choices = loadChoices(trip.slug);
+		start = loadStart(trip.slug);
 		readPlan();
 		readHash();
 		loadVisited(trip.slug, visited);
@@ -286,6 +305,16 @@
 					{#if pace === 'packed'}<small>Shorter visits, and more stops where they fit</small>{/if}
 				</div>
 			{/if}
+			<div class="transport">
+				<label for="start">First day</label>
+				<input
+					id="start"
+					type="date"
+					bind:value={start}
+					onchange={() => saveStart(trip.slug, start)}
+				/>
+				<small>Optional: marks places that are closed on the day you visit</small>
+			</div>
 		</div>
 		<div class="progress">
 			<div><b>{done}</b> / {stops.length} visited</div>
@@ -299,7 +328,7 @@
 		<a href="#all" aria-current={day === 0 ? 'true' : undefined}>All days</a>
 		{#each days as { color }, i (i)}
 			<a href={hashFor(i + 1)} aria-current={day === i + 1 ? 'true' : undefined}>
-				<span style:background="light-dark({color.light}, {color.dark})"></span>Day {i + 1}
+				<span style:background="light-dark({color.light}, {color.dark})"></span>Day {i + 1}{dates[i] ? ` · ${dayName(dates[i])}` : ''}
 			</a>
 		{/each}
 	</div>
@@ -341,15 +370,20 @@
 					{/if}
 				{/if}
 			</div>
-			<div role="status">
-				{#if warnings.length}
-					<ul class="warnings">
-						{#each warnings as warning (warning)}<li>{warning}</li>{/each}
-						{#if pace === 'relaxed'}<li>The Packed pace has shorter visits, so more fits.</li>{/if}
-					</ul>
-				{/if}
-			</div>
 		{/if}
+		<div role="status">
+			{#if closures.length}
+				<ul class="warnings">
+					{#each closures as closure (closure)}<li>{closure}</li>{/each}
+				</ul>
+			{/if}
+			{#if warnings.length}
+				<ul class="warnings">
+					{#each warnings as warning (warning)}<li>{warning}</li>{/each}
+					{#if pace === 'relaxed'}<li>The Packed pace has shorter visits, so more fits.</li>{/if}
+				</ul>
+			{/if}
+		</div>
 		<ol>
 			{#each visible as stop (stop.id)}
 				<StopCard
@@ -357,6 +391,7 @@
 					{stop}
 					recorded={!!recordingFor(trip.slug, stop.id)}
 					showDay={day === 0}
+					date={dates[stop.day - 1]}
 					open={selected === stop.id}
 					spotted={selected === stop.id ? spotted : undefined}
 					visited={visited.has(stop.id)}
@@ -385,10 +420,16 @@
 	<div class="wrap">
 		<h2>Before you go</h2>
 		{#each trip.essentials as { title, items } (title)}
-			<div>
+			<div class={{ reasons: items.some((item) => typeof item !== 'string') }}>
 				<h3>{title}</h3>
 				<ul>
-					{#each items as item (item)}<li>{item}</li>{/each}
+					{#each items as item (item)}
+						{#if typeof item === 'string'}
+							<li>{item}</li>
+						{:else}
+							<li><b>{item.text}</b> {item.why}</li>
+						{/if}
+					{/each}
 				</ul>
 			</div>
 		{/each}
@@ -445,10 +486,9 @@
 	@media (max-width: 480px) {
 		.transport .lengths button {
 			flex-direction: column;
-			justify-content: center;
 			gap: 2px;
-			padding-block: 6px;
-			white-space: nowrap;
+			padding: 6px 10px;
+			line-height: 1.2;
 		}
 	}
 	.lengths button:focus-visible {
@@ -584,7 +624,16 @@
 		font-weight: 600;
 		cursor: pointer;
 	}
-	input {
+	#start {
+		min-height: 44px;
+		padding: 0 12px;
+		border: 2px solid var(--ink);
+		border-radius: 8px;
+		background: none;
+		color: inherit;
+		font: inherit;
+	}
+	input[type='checkbox'] {
 		width: 22px;
 		height: 22px;
 		accent-color: var(--mag);
@@ -639,6 +688,16 @@
 	.essentials h2,
 	.essentials small {
 		grid-column: 1 / -1;
+	}
+	.essentials .reasons {
+		grid-column: 1 / -1;
+	}
+	.reasons ul {
+		columns: 3 280px;
+		column-gap: 40px;
+	}
+	.reasons li {
+		break-inside: avoid;
 	}
 	.essentials h2 {
 		font-size: 28px;

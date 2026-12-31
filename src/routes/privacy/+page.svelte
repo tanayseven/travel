@@ -26,7 +26,7 @@
 	<p>The site saves a few things in your browser’s local storage so that they are there next time:</p>
 	<ul>
 		<li>the stops you have ticked as visited</li>
-		<li>the trip length, way of getting around and pace you chose</li>
+		<li>the trip length, way of getting around, pace and first day you chose</li>
 		<li>the stops you added, moved or removed</li>
 		<li>the speed you chose for the spoken guides</li>
 		<li>that you have seen the privacy notice</li>

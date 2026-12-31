@@ -12,7 +12,8 @@ export const hampiRules: Rules = {
 	routes,
 	base: 'bazaar',
 	baseName: 'Hampi Bazaar',
-	speeds: { foot: 4, scooter: 25, auto: 20 },
+	// A hired bicycle, on warm roads that are sandy in places.
+	speeds: { foot: 4, bicycle: 12, scooter: 25, auto: 20 },
 	food: {
 		bazaar: 'Hampi Bazaar',
 		kamalapura: 'Kamalapura',
@@ -100,6 +101,12 @@ export const hampiRules: Rules = {
 		'anjanadri-hill'
 	],
 	costs: {
+		bicycle: {
+			short: 'bicycle about ₹100–250 a day',
+			day: 'bicycle about ₹100–250 a day',
+			far: 'bicycle about ₹100–250 a day',
+			across: 'bicycle about ₹100–250 a day · ferry about ₹20–50 each way, and a little extra for the bicycle'
+		},
 		scooter: {
 			short: 'scooter about ₹400–700 a day plus petrol',
 			day: 'scooter about ₹400–700 a day plus petrol',

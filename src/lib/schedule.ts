@@ -36,6 +36,8 @@ const CROSSING = 20;
 const LONG_WALK = 2;
 /** More than this in a day is too much for most people. In km. */
 const TIRING = 16;
+/** The same for riding a bicycle. */
+const TIRING_RIDE = 30;
 /** Lunch starts between these times. */
 const LUNCH = [12 * 60, 14 * 60];
 /** How strongly new stops prefer a day that ends early, per minute. */
@@ -101,7 +103,7 @@ class Router {
 
 	ride(from: string, to: string, parked: string): Leg {
 		let start: Leg;
-		// An auto comes to the nearest road. A scooter is where you left it.
+		// An auto comes to the nearest road. A bicycle or scooter is where you left it.
 		const pickup = this.transport === 'auto' ? from : parked;
 		if (this.roadPlace(pickup) === this.roadPlace(from)) start = this.approach(from, parked, true);
 		else start = join(this.walk(from, pickup, parked), this.approach(pickup, parked, true));
@@ -270,10 +272,15 @@ function timeDay(router: Router, stops: Stop[], day: Day, pace: Pace, lunchBefor
 	if (placed.length) travel(router.go(place, rules.base, parked, hireAcross));
 	const dark = rules.sunset + (facts(place)?.sunset ? 45 : 0);
 	if (end > dark) warnings.push(`The last visit ends at ${timeOf(end)}, after dark.`);
-	if (transport === 'foot' && clock > rules.sunset + 60) {
-		warnings.push(`You would walk back until ${timeOf(roundUp(clock))}, in the dark.`);
+	// Scooters and autos have good lights.
+	if ((transport === 'foot' || transport === 'bicycle') && clock > rules.sunset + 60) {
+		const move = transport === 'foot' ? 'walk' : 'ride';
+		warnings.push(`You would ${move} back until ${timeOf(roundUp(clock))}, in the dark.`);
 	}
 	if (walkKm > TIRING) warnings.push(`That is ${Math.round(walkKm)} km on foot, which is a lot in the heat.`);
+	if (transport === 'bicycle' && rideKm > TIRING_RIDE) {
+		warnings.push(`That is ${Math.round(rideKm)} km by bicycle, which is a lot in the heat.`);
+	}
 	if (lateFerry) warnings.push(`You would miss the last ferry, at about ${timeOf(rules.ferryHours[1])}.`);
 
 	const costs = rules.costs[transport];

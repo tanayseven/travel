@@ -845,6 +845,7 @@ const hampi: Trip = {
 					name: 'Archaeological Museum, Kamalapura',
 					lat: 15.3073,
 					lng: 76.4771,
+					closed: [5],
 					description:
 						'The ASI museum’s highlight is a large scale model of the whole site, plus sculptures, hero stones, copper-plate grants, coins and weapons.',
 					guide: [
@@ -1124,7 +1125,7 @@ const hampi: Trip = {
 				'Vittala Temple: about ₹30–40 for Indians, ₹500–600 for other foreigners; free under 15.',
 				'The Vittala ticket also covers the Zenana Enclosure, Lotus Mahal and Elephant Stables on the same day.',
 				'Most other ruins are free, sunrise to sunset. Virupaksha has a nominal fee plus about ₹50 for a camera.',
-				'Archaeological Museum, Kamalapura: closed Fridays.'
+				'Archaeological Museum, Kamalapura: closed on Fridays, and one listing adds national holidays. The other sites are listed as open every day.'
 			]
 		},
 		{
@@ -1139,10 +1140,38 @@ const hampi: Trip = {
 		{
 			title: 'Stay safe',
 			items: [
-				'Climb hills in a group, never alone in the dark.',
-				'No swimming in the river or at Sanapur Lake.',
-				'Keep food hidden from monkeys; wear closed shoes and carry 2–3 litres of water.',
-				'Hampi village is vegetarian and alcohol-free; carry some cash.'
+				{
+					text: 'Climb hills in a group, and start down before dark.',
+					why: 'The paths are steep, uneven and unlit, and the hilltops empty quickly after sunset, so there may be nobody to help if you fall or get lost.'
+				},
+				{
+					text: 'Keep away from lonely places after dark, including Sanapur Lake and the riverside.',
+					why: 'Many sites have no guards or lights. In March 2025, a group out at night near Sanapur Lake was attacked and one of them was killed.'
+				},
+				{
+					text: 'No swimming in the river or at Sanapur Lake.',
+					why: 'The water looks calm but hides strong currents and rocks, there are no lifeguards, and water released from the dam can raise the river quickly. People have drowned here.'
+				},
+				{
+					text: 'Keep food hidden from monkeys.',
+					why: 'They are used to people and will grab food and open bags. They can bite or scratch, and that needs a doctor quickly because of the risk of rabies.'
+				},
+				{
+					text: 'Wear closed shoes with a good grip.',
+					why: 'You will walk on uneven ground and smooth boulders, which are slippery when wet and hot in the sun.'
+				},
+				{
+					text: 'Carry 2–3 litres of water each, and rest around midday.',
+					why: 'There is little shade, the stone holds the heat, and shops are far apart outside the bazaar and Kamalapura.'
+				},
+				{
+					text: 'Expect no meat or alcohol in Hampi village.',
+					why: 'It is a place of pilgrimage around the Virupaksha Temple, which is still in worship.'
+				},
+				{
+					text: 'Carry some cash.',
+					why: 'Ferries, autos and small stalls may not take cards, and cash machines are few.'
+				}
 			]
 		}
 	],

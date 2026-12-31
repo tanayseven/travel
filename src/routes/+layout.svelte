@@ -23,6 +23,9 @@
 
 <style>
 	footer {
+		/* Pushes the footer to the bottom of the window on short pages. */
+		position: sticky;
+		top: 100dvh;
 		padding-block: 20px;
 		color: var(--soft);
 		font-size: 14px;

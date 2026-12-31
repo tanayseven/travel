@@ -1,17 +1,19 @@
 import type { PlanDay, Transport, Trip } from './types.ts';
 
-// How to see Hampi in one to four days, on foot, by scooter or by auto. Distances are from
-// OpenStreetMap data, and times allow 4 km/h on foot, 25 by scooter and 20 by auto.
+// How to see Hampi in one to four days, on foot, by bicycle, by scooter or by auto. Distances are
+// from OpenStreetMap data, and times allow 4 km/h on foot, 12 by bicycle, 25 by scooter and 20 by
+// auto.
 
 const brown = { light: '#a8551b', dark: '#e08a4e' };
 const pink = { light: '#d6127e', dark: '#ff5cad' };
 const blue = { light: '#1d6e8c', dark: '#5cc3e6' };
 const green = { light: '#5b7a1f', dark: '#a9d05a' };
 
-type Way = 'foot' | 'scooter' | 'auto';
+type Way = 'foot' | 'bicycle' | 'scooter' | 'auto';
 
 const transports: (Transport & { id: Way })[] = [
 	{ id: 'foot', name: 'On foot' },
+	{ id: 'bicycle', name: 'Rented bicycle' },
 	{ id: 'scooter', name: 'Rented scooter' },
 	{ id: 'auto', name: 'Auto' }
 ];
@@ -104,10 +106,90 @@ const inOneDay: Record<Way, PlanDay> = {
 			}
 		]
 	},
+	bicycle: {
+		title: 'Hampi in a day by rented bicycle',
+		summary:
+			'About 21 km, 2 hours of riding, and 3 km on foot · bicycle about ₹100–250 a day · leaves out Malyavanta, the Octagonal Bath and the Underground Shiva Temple · carry 3 litres of water, as you ride through the midday heat',
+		color: brown,
+		stops: [
+			{
+				id: 'hemakuta-hill',
+				time: '6:15 am',
+				duration: '1 hr',
+				travel: 'on foot from Hampi Bazaar, 0.5 km, 8 min'
+			},
+			{
+				id: 'virupaksha-temple',
+				time: '7:20 am',
+				duration: '1 hr',
+				travel: '0.2 km on foot, 4 min. Then breakfast, and collect the bicycle by 8:50 am'
+			},
+			{
+				id: 'sasivekalu-ganesha',
+				time: '9:00 am',
+				duration: '10 min',
+				travel: '0.4 km by bicycle, 4 min. Leave the bicycle here for the next stop'
+			},
+			{
+				id: 'kadalekalu-ganesha',
+				time: '9:15 am',
+				duration: '10 min',
+				travel: '0.2 km on foot, 4 min'
+			},
+			{
+				id: 'krishna-temple-and-krishna-bazaar',
+				time: '9:35 am',
+				duration: '30 min',
+				travel: '0.3 km on foot, 5 min; then 0.6 km by bicycle, 5 min'
+			},
+			{
+				id: 'lakshmi-narasimha',
+				time: '10:10 am',
+				duration: '15 min',
+				travel: '0.2 km on foot, 4 min'
+			},
+			{
+				id: 'badavilinga',
+				time: '10:30 am',
+				duration: '10 min',
+				travel: 'next door'
+			},
+			{
+				id: 'hazara-rama-temple',
+				time: '11:00 am',
+				duration: '30 min',
+				travel: '0.2 km on foot, 4 min; then 2.3 km by bicycle, 14 min'
+			},
+			{
+				id: 'royal-enclosure-and-mahanavami-dibba',
+				time: '11:35 am',
+				duration: '1 hr',
+				travel: '0.3 km on foot, 5 min'
+			},
+			{
+				id: 'queens-bath',
+				time: '1:45 pm',
+				duration: '25 min',
+				travel: '0.3 km on foot, 5 min; then 1.9 km by bicycle, 12 min, to Kamalapura for lunch; then 1.2 km by bicycle, 8 min'
+			},
+			{
+				id: 'lotus-mahal-and-elephant-stables',
+				time: '2:20 pm',
+				duration: '50 min',
+				travel: '1.1 km by bicycle, 8 min. Keep the ticket for Vittala'
+			},
+			{
+				id: 'vittala-temple-and-the-stone-chariot',
+				time: '3:55 pm',
+				duration: '1.25 hr',
+				travel: '6.1 km by bicycle, 33 min, to the parking; then the battery car, 1 km. Afterwards, 8.2 km back to Hampi, 45 min, by about 6:05 pm'
+			}
+		]
+	},
 	scooter: {
 		title: 'Hampi in a day by rented scooter',
 		summary:
-			'About 27 km, 70 min of riding · about ₹400–700 a day plus petrol, up to ₹1,000 in peak season · on a bicycle (₹100–250), allow 2 hours of riding and skip Malyavanta',
+			'About 27 km, 70 min of riding · about ₹400–700 a day plus petrol, up to ₹1,000 in peak season',
 		color: brown,
 		stops: [
 			{
@@ -350,6 +432,64 @@ const sacredCentre: Record<Way, PlanDay> = {
 			}
 		]
 	},
+	bicycle: {
+		title: 'Sacred Centre and Hampi Bazaar',
+		summary:
+			'About 6 km by bicycle and 4 km on foot · bicycle about ₹100–250 a day · sunrise and sunset on Hemakuta',
+		color: brown,
+		stops: [
+			{
+				id: 'hemakuta-hill',
+				time: '6:15 am',
+				travel: 'from the bazaar, 0.5 km on foot, 8 min'
+			},
+			{
+				id: 'virupaksha-temple',
+				time: '7:20 am',
+				travel: '0.2 km on foot, 4 min'
+			},
+			{
+				id: 'hampi-bazaar-and-nandi-monolith',
+				time: '9:35 am',
+				travel: '0.8 km on foot, 13 min. Have breakfast in the bazaar first'
+			},
+			{
+				id: 'sasivekalu-ganesha',
+				time: '10:35 am',
+				travel: '0.5 km on foot, 8 min; then 0.4 km by bicycle, 4 min. Pick up the bicycle at the bazaar'
+			},
+			{
+				id: 'kadalekalu-ganesha',
+				time: '11:00 am',
+				travel: '0.2 km on foot, 4 min'
+			},
+			{
+				id: 'krishna-temple-and-krishna-bazaar',
+				time: '11:30 am',
+				travel: '0.2 km on foot, 4 min; then 0.2 km by bicycle, 4 min'
+			},
+			{
+				id: 'lakshmi-narasimha',
+				time: '3:00 pm',
+				travel: '0.6 km by bicycle, 5 min, to the bazaar for lunch and a rest from the heat; then 0.8 km by bicycle, 6 min'
+			},
+			{
+				id: 'badavilinga',
+				time: '3:30 pm',
+				travel: 'next door'
+			},
+			{
+				id: 'uddana-virabhadra-and-chandikeshwara',
+				time: '3:55 pm',
+				travel: '1.3 km by bicycle, 9 min'
+			},
+			{
+				id: 'sister-stones',
+				time: '4:50 pm',
+				travel: '1.6 km by bicycle, 11 min. Afterwards, 1.1 km back for sunset on Hemakuta'
+			}
+		]
+	},
 	scooter: {
 		title: 'Sacred Centre and Hampi Bazaar',
 		summary:
@@ -533,6 +673,70 @@ const riverside: Record<Way, PlanDay> = {
 			}
 		]
 	},
+	bicycle: {
+		title: 'Matanga sunrise and the riverside trail',
+		summary:
+			'About 10 km on foot, as nothing with wheels reaches the riverside · no bicycle needed today · carry 3 litres of water, breakfast and lunch',
+		color: pink,
+		stops: [
+			{
+				id: 'matanga-hill',
+				time: '5:45 am',
+				travel: '1.6 km on foot, 45 min with the climb: leave by 5 am with a torch'
+			},
+			{
+				id: 'achyutaraya-temple-and-sule-bazaar',
+				time: '7:30 am',
+				travel: '0.7 km on foot, 11 min'
+			},
+			{
+				id: 'kodandarama-temple-and-chakratirtha',
+				time: '9:10 am',
+				travel: '0.6 km on foot, 10 min. Eat the breakfast you brought first'
+			},
+			{
+				id: 'coracle-ride',
+				time: '10:00 am',
+				travel: 'from the river bank here'
+			},
+			{
+				id: 'yantrodharaka-anjaneya',
+				time: '10:35 am',
+				travel: '0.1 km on foot, 3 min'
+			},
+			{
+				id: 'varaha-temple-sugrivas-cave-sita-saragu',
+				time: '11:05 am',
+				travel: '0.4 km on foot, 6 min'
+			},
+			{
+				id: 'old-bridge-pillars-and-purandara-mandapa',
+				time: '11:45 am',
+				travel: '0.4 km on foot, 7 min'
+			},
+			{
+				id: 'kings-balance',
+				time: '12:55 pm',
+				travel: '0.1 km on foot, 2 min. Eat the lunch you brought first'
+			},
+			{
+				id: 'vittala-temple-and-the-stone-chariot',
+				time: '1:20 pm',
+				duration: '1.75 hr',
+				travel: '0.4 km on foot, 6 min'
+			},
+			{
+				id: 'vittala-bazaar-and-tank',
+				time: '3:15 pm',
+				travel: '0.6 km on foot, 9 min'
+			},
+			{
+				id: 'talarigatta-gate-and-gejjala-mandapa',
+				time: '3:55 pm',
+				travel: '1.2 km on foot, 18 min. Afterwards, 3.4 km back to Hampi on foot, 55 min'
+			}
+		]
+	},
 	scooter: {
 		title: 'Matanga sunrise and the riverside trail',
 		summary:
@@ -707,6 +911,54 @@ const royalCentre: Record<Way, PlanDay> = {
 			}
 		]
 	},
+	bicycle: {
+		title: 'Royal Centre and Zenana',
+		summary:
+			'About 13 km by bicycle and 1 km on foot · bicycle about ₹100–250 a day · back by about 4:50 pm · leaves out Malyavanta, as you would ride 7 km back in the dark',
+		color: blue,
+		stops: [
+			{
+				id: 'underground-shiva-temple',
+				time: '7:15 am',
+				travel: 'from the bazaar, 2.1 km by bicycle, 13 min'
+			},
+			{
+				id: 'hazara-rama-temple',
+				time: '7:55 am',
+				travel: '0.8 km by bicycle, 6 min'
+			},
+			{
+				id: 'royal-enclosure-and-mahanavami-dibba',
+				time: '8:45 am',
+				travel: '0.3 km on foot, 5 min'
+			},
+			{
+				id: 'queens-bath',
+				time: '10:30 am',
+				travel: '0.3 km on foot, 5 min; then 0.8 km by bicycle, 6 min'
+			},
+			{
+				id: 'octagonal-bath-bhimas-gate-ganigitti-jain-temple',
+				time: '11:20 am',
+				travel: '1.4 km by bicycle, 9 min'
+			},
+			{
+				id: 'archaeological-museum-kamalapura',
+				time: '1:15 pm',
+				travel: '1 km by bicycle, 7 min. Lunch in Kamalapura first'
+			},
+			{
+				id: 'pattabhirama-temple',
+				time: '2:25 pm',
+				travel: '0.7 km by bicycle, 6 min'
+			},
+			{
+				id: 'lotus-mahal-and-elephant-stables',
+				time: '3:15 pm',
+				travel: '2.9 km by bicycle, 17 min. Afterwards, 2.9 km back to Hampi, 17 min'
+			}
+		]
+	},
 	scooter: {
 		title: 'Royal Centre and Zenana',
 		summary:
@@ -845,6 +1097,40 @@ const northBank: Record<Way, PlanDay> = {
 			}
 		]
 	},
+	bicycle: {
+		title: 'North bank: Anegundi and Kishkindha',
+		summary:
+			'About 22 km by bicycle on the north bank, 2 hours of riding · bicycle about ₹100–250 a day · ferry about ₹20–50 each way, a little extra for the bicycle, last one about 5:30 pm',
+		color: green,
+		stops: [
+			{
+				id: 'anjanadri-hill',
+				time: '7:55 am',
+				travel: '0.7 km on foot to the first ferry, about 7 am; then 3.8 km by bicycle, 22 min. Take the bicycle on the ferry for a little extra, or hire one on the north bank'
+			},
+			{
+				id: 'pampa-sarovar',
+				time: '10:05 am',
+				travel: '0.7 km by bicycle, 6 min'
+			},
+			{
+				id: 'anegundi-village',
+				time: '11:10 am',
+				travel: '3.2 km by bicycle, 19 min'
+			},
+			{
+				id: 'chintamani-and-nava-brindavana',
+				time: '1:35 pm',
+				travel: '0.9 km by bicycle, 7 min. Lunch in Anegundi first'
+			},
+			{
+				id: 'sanapur-lake',
+				time: '3:55 pm',
+				duration: '45 min',
+				travel: '9 km by bicycle, 47 min. Leave by 4:40 pm for the last ferry, about 5:30 pm: 4.4 km back to it, 25 min'
+			}
+		]
+	},
 	scooter: {
 		title: 'North bank: Anegundi and Kishkindha',
 		summary:
@@ -962,6 +1248,49 @@ const riversideAndRoyal: Record<Way, PlanDay> = {
 				id: 'queens-bath',
 				time: '4:25 pm',
 				travel: '0.5 km on foot, 8 min. Afterwards, 3.4 km back to Hampi, 55 min'
+			}
+		]
+	},
+	bicycle: {
+		title: 'Matanga sunrise, Vittala and the Royal Centre',
+		summary:
+			'About 11 km by bicycle and 7 km on foot · bicycle about ₹100–250 a day · carry breakfast · a long and tiring day, back by about 6:15 pm',
+		color: pink,
+		stops: [
+			{
+				id: 'matanga-hill',
+				time: '5:45 am',
+				travel: '1.6 km on foot, 45 min with the climb: leave by 5 am with a torch'
+			},
+			{
+				id: 'achyutaraya-temple-and-sule-bazaar',
+				time: '7:30 am',
+				travel: '0.7 km on foot, 11 min'
+			},
+			{
+				id: 'vittala-temple-and-the-stone-chariot',
+				time: '9:25 am',
+				travel: '1.6 km on foot along the river, 25 min. Eat the breakfast you brought first'
+			},
+			{
+				id: 'lotus-mahal-and-elephant-stables',
+				time: '12:15 pm',
+				travel: '2.1 km on foot back to the bazaar, 32 min; then 3 km by bicycle, 18 min. Same ticket as Vittala'
+			},
+			{
+				id: 'hazara-rama-temple',
+				time: '2:40 pm',
+				travel: '2.2 km by bicycle, 14 min, to Kamalapura for lunch; then 1.9 km by bicycle, 12 min'
+			},
+			{
+				id: 'royal-enclosure-and-mahanavami-dibba',
+				time: '3:30 pm',
+				travel: '0.3 km on foot, 5 min'
+			},
+			{
+				id: 'queens-bath',
+				time: '5:15 pm',
+				travel: '0.3 km on foot, 5 min; then 0.8 km by bicycle, 6 min. Afterwards, 3.3 km back to Hampi, 18 min'
 			}
 		]
 	},

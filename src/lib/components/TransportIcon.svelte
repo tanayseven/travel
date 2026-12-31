@@ -8,6 +8,12 @@
 		<circle cx="13" cy="4" r="1.8" />
 		<path d="M12.5 8.5 11 14l3.5 3 1 4.5M11 14l-1.5 4L6.5 21.5M12.5 8.5 8.5 10.5 7.5 14M12.5 8.5l2.5 3 3 1" />
 	</svg>
+{:else if id === 'bicycle'}
+	<svg viewBox="0 0 24 24" aria-hidden="true">
+		<circle cx="5.5" cy="16.5" r="4" />
+		<circle cx="18.5" cy="16.5" r="4" />
+		<path d="M5.5 16.5 9 9.5h6.5L11.5 16.5h-6M8 6.5h2.5M9 6.5v3l2.5 7M18.5 16.5 15 6.5h2.5" />
+	</svg>
 {:else if id === 'scooter'}
 	<svg viewBox="0 0 24 24" aria-hidden="true">
 		<circle cx="6" cy="18" r="2.5" />

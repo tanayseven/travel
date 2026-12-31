@@ -35,7 +35,11 @@ mise run narrate
 
 This reads the description, guide and tip aloud with [Piper](https://github.com/OHF-Voice/piper1-gpl) and the `en_GB-cori-high` voice (public domain recordings), and writes the MP3s to `static/audio/` and the sentence timings to `src/lib/audio/`. Commit both. Only stops whose text changed are recorded again, and CI fails if a recording is out of date. The first run downloads the voice, about 115 MB. If a name is mispronounced, add its IPA to `scripts/pronunciation.json`.
 
-To offer other versions of a trip, add `plans`. Each plan reuses whole days or regroups existing stops with new times, and a stop can have its own `duration` and a `travel` line saying how to get there. Plans of the same length need a `transport` each. `_hampi-plans.ts` has plans for one to four days, on foot, by scooter and by auto. Readers switch between them on the trip page, and `?days=2&by=auto` links to one directly.
+To offer other versions of a trip, add `plans`. Each plan reuses whole days or regroups existing stops with new times, and a stop can have its own `duration` and a `travel` line saying how to get there. Plans of the same length need a `transport` each. `_hampi-plans.ts` has plans for one to four days, on foot, by bicycle, by scooter and by auto. Readers switch between them on the trip page, and `?days=2&by=auto` links to one directly.
+
+## Closing days
+
+Give a stop `closed` weekdays, such as `[5]` for Fridays. Its card then says so. If the reader sets the date of their first day, visits that fall on a closing day are marked, with a warning above the list.
 
 ## Pace and own stops
 

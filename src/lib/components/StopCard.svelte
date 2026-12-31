@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { narrator } from '#lib/narrator.svelte.ts';
+	import { dayName, weekdaysOf } from '#lib/time.ts';
 	import type { PlacedStop } from '#lib/trips/types.ts';
 	import StopGuide from './StopGuide.svelte';
 
@@ -10,6 +11,8 @@
 		recorded: boolean;
 		/** Number and label the stop by day instead of by its position in the day. */
 		showDay: boolean;
+		/** The date of the visit, if the reader gave one. */
+		date?: Date;
 		open: boolean;
 		/** The highlight to point out, by name. */
 		spotted?: string;
@@ -26,10 +29,11 @@
 		};
 	}
 
-	let { tripSlug, stop, recorded, showDay, open, spotted, visited, ontoggle, onvisit, onlisten, edit }: Props = $props();
+	let { tripSlug, stop, recorded, showDay, date, open, spotted, visited, ontoggle, onvisit, onlisten, edit }: Props = $props();
 
 	const listening = $derived(narrator.stopId === stop.id);
 	const listenLabel = $derived(!listening || narrator.failed ? 'Listen' : narrator.playing ? 'Pause' : 'Resume');
+	const shut = $derived(!!date && !!stop.closed?.includes(date.getUTCDay()));
 	const mapsUrl = $derived(
 		`https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}`
 	);
@@ -37,14 +41,15 @@
 
 <li
 	id="stop-{stop.id}"
-	class={{ open, visited }}
+	class={{ open, visited, shut }}
 	style:--c="light-dark({stop.color.light}, {stop.color.dark})"
 >
 	<div class="row">
 		<span class="number">{showDay ? stop.day : stop.position}</span>
 		<div>
 			<button type="button" class="title" aria-expanded={open} onclick={ontoggle}>
-				<span class="name">{stop.name}{#if stop.hidden}<span class="tag">Hidden</span>{/if}</span>
+				<span class="name">{stop.name}{#if stop.hidden}<span class="tag">Hidden</span>{/if}{#if stop.closed}<span
+							class="tag closed">{shut ? `Closed on ${dayName(date!)}` : `Closed on ${weekdaysOf(stop.closed)}`}</span>{/if}</span>
 				<span class="meta">{showDay ? `Day ${stop.day} · ` : ''}{stop.time} · {stop.duration}</span>
 				{#if stop.travel}<span class="meta travel">Getting there: {stop.travel}</span>{/if}
 			</button>
@@ -204,6 +209,18 @@
 		font-size: 12px;
 		font-weight: 700;
 		vertical-align: 2px;
+	}
+	.closed {
+		border-color: var(--soft);
+		color: var(--soft);
+	}
+	.shut {
+		border-color: var(--mag);
+	}
+	.shut .closed {
+		border-color: var(--mag);
+		background: var(--mag);
+		color: var(--land);
 	}
 	.check {
 		display: grid;

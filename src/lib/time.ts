@@ -19,3 +19,22 @@ export function clockOf(time: string): number {
 	const [, hour, minute, half] = time.match(/^(\d+):(\d+) (am|pm)$/)!;
 	return (Number(hour) % 12) * 60 + Number(minute) + (half === 'pm' ? 720 : 0);
 }
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+/** Weekday numbers as "Fridays" or "Mondays and Fridays". */
+export const weekdaysOf = (days: number[]) => days.map((day) => `${WEEKDAYS[day]}s`).join(' and ');
+
+/** The date of a day of the trip, counted from 1. `start` is like "2027-01-15". Use its UTC fields. */
+export function dateOf(start: string, day: number): Date | undefined {
+	const date = new Date(`${start}T00:00:00Z`);
+	if (Number.isNaN(date.getTime())) return undefined;
+	date.setUTCDate(date.getUTCDate() + day - 1);
+	return date;
+}
+
+/** A date as "Fri 15 Jan". */
+export const dayName = (date: Date) =>
+	date
+		.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+		.replace(',', '');

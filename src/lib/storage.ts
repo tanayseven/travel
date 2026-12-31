@@ -72,6 +72,24 @@ export function savePace(slug: string, pace: string) {
 	}
 }
 
+/** The date of the first day, like "2027-01-15". Empty when there is none. */
+export function loadStart(slug: string): string {
+	try {
+		return localStorage.getItem(`start:${slug}`) ?? '';
+	} catch {
+		return '';
+	}
+}
+
+export function saveStart(slug: string, start: string) {
+	try {
+		if (start) localStorage.setItem(`start:${slug}`, start);
+		else localStorage.removeItem(`start:${slug}`);
+	} catch {
+		// The date still applies until the page is closed.
+	}
+}
+
 /** The reader's own stops: for each kind of plan, one list of stop ids per day. */
 export function loadChoices(slug: string): Record<string, string[][]> {
 	try {

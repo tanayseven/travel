@@ -16,6 +16,7 @@
 }
 
 body {
+	min-height: 100dvh;
 	margin: 0;
 	background: var(--land);
 	color: var(--ink);

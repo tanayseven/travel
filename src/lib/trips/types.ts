@@ -27,6 +27,8 @@ export interface Stop {
 	lng: number;
 	/** Marks a lesser-known place, for the "Hidden spots only" filter. */
 	hidden?: boolean;
+	/** Weekdays when it is closed, from 0 for Sunday to 6 for Saturday. */
+	closed?: number[];
 	/** A short summary, shown and read out first. */
 	description: string;
 	/** The longer guide, one entry per paragraph. It follows the description, so it need not repeat it. */
@@ -88,8 +90,8 @@ export interface Trip {
 	plans?: (PlanDays | { transport: Transport; days: PlanDays })[];
 	/** What the site needs to work out plans of the reader's own. Without it, plans are fixed. */
 	rules?: Rules;
-	/** "Before you go" lists. */
-	essentials: { title: string; items: string[] }[];
+	/** "Before you go" lists. Advice can come with the reason for it. */
+	essentials: { title: string; items: (string | { text: string; why: string })[] }[];
 	note?: string;
 }
 
