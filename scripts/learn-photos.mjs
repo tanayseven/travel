@@ -19,6 +19,9 @@ if (!trip) throw new Error('Name a trip: node scripts/learn-photos.mjs hampi');
 const CACHE = '.cache/reference-photos';
 const MODEL = 'static/recogniser/dinov2-small.onnx.gz';
 const SIZE = 224;
+const RESIZED = 256;
+/** How many ways each photo is cut to learn from it. */
+const VIEWS = 4;
 const MEAN = [0.485, 0.456, 0.406];
 const DEVIATION = [0.229, 0.224, 0.225];
 const FOLDS = 5;
@@ -47,37 +50,56 @@ async function download(url) {
 	throw new Error(`${url}: too many requests`);
 }
 
+/** Describes the middle of a photo, all of it, and its two ends. */
 async function describe(reference) {
-	const features = cached(`${nameOf(reference)}.${modelId}`);
-	if (existsSync(features)) return new Float32Array(new Uint8Array(readFileSync(features)).buffer);
+	const file = cached(`${nameOf(reference)}.${modelId}.${VIEWS}`);
+	if (existsSync(file)) {
+		const all = new Float32Array(new Uint8Array(readFileSync(file)).buffer);
+		const length = all.length / VIEWS;
+		return Array.from({ length: VIEWS }, (_, i) => all.slice(i * length, (i + 1) * length));
+	}
 
 	const photo = cached(`${nameOf(reference)}.jpg`);
 	if (!existsSync(photo)) writeFileSync(photo, await download(reference.url));
-	const resized = await sharp(photo).rotate().resize(256, 256, { fit: 'outside' }).toBuffer();
-	const { width, height } = await sharp(resized).metadata();
-	const data = await sharp(resized)
-		.extract({ left: (width - SIZE) >> 1, top: (height - SIZE) >> 1, width: SIZE, height: SIZE })
-		.toColourspace('srgb')
-		.removeAlpha()
-		.raw()
-		.toBuffer();
-	const pixels = new Float32Array(data.length);
-	for (let i = 0; i < SIZE * SIZE; i++) {
-		for (let c = 0; c < 3; c++) {
-			pixels[c * SIZE * SIZE + i] = (data[i * 3 + c] / 255 - MEAN[c]) / DEVIATION[c];
-		}
-	}
+	const upright = await sharp(photo).rotate().toBuffer();
+	const cut = async (size, place) => {
+		const resized = await sharp(upright).resize(size, size, { fit: 'outside' }).toBuffer();
+		const { width, height } = await sharp(resized).metadata();
+		const [left, top] = [width - SIZE, height - SIZE].map((spare) => Math.floor(spare * place));
+		return sharp(resized).extract({ left, top, width: SIZE, height: SIZE });
+	};
+	// The site looks at the first two. See `viewsOf` in src/lib/recogniser.ts.
+	const views = [
+		await cut(RESIZED, 0.5),
+		sharp(upright).resize(SIZE, SIZE, { fit: 'fill' }),
+		await cut(SIZE, 0),
+		await cut(SIZE, 1)
+	];
 	session ??= await ort.InferenceSession.create(model);
-	const output = await session.run({ pixel_values: new ort.Tensor('float32', pixels, [1, 3, SIZE, SIZE]) });
-	const first = output.last_hidden_state.data.slice(0, output.last_hidden_state.dims[2]);
-	const norm = Math.hypot(...first);
-	const result = first.map((x) => x / norm);
-	writeFileSync(features, Buffer.from(result.buffer));
-	return result;
+	const results = [];
+	for (const view of views) {
+		const data = await view.toColourspace('srgb').removeAlpha().raw().toBuffer();
+		const pixels = new Float32Array(data.length);
+		for (let i = 0; i < SIZE * SIZE; i++) {
+			for (let c = 0; c < 3; c++) {
+				pixels[c * SIZE * SIZE + i] = (data[i * 3 + c] / 255 - MEAN[c]) / DEVIATION[c];
+			}
+		}
+		const output = await session.run({ pixel_values: new ort.Tensor('float32', pixels, [1, 3, SIZE, SIZE]) });
+		const first = output.last_hidden_state.data.slice(0, output.last_hidden_state.dims[2]);
+		const norm = Math.hypot(...first);
+		results.push(first.map((x) => x / norm));
+	}
+	writeFileSync(file, Buffer.from(Float32Array.from(results.flatMap((view) => [...view])).buffer));
+	return results;
 }
 
 const samples = [];
-for (const reference of references) samples.push({ ...reference, features: await describe(reference) });
+for (const reference of references) {
+	const views = await describe(reference);
+	// What the site compares: the average of the middle and the whole photo.
+	samples.push({ ...reference, views, features: views[0].map((x, i) => (x + views[1][i]) / 2) });
+}
 
 // ---- Learn ----
 
@@ -89,8 +111,8 @@ const learn = (from) =>
 	new Promise((resolve, reject) => {
 		new Worker(new URL('./softmax.mjs', import.meta.url), {
 			workerData: {
-				features: from.map((sample) => sample.features),
-				answers: from.map((sample) => labels.indexOf(labelOf(sample))),
+				features: from.flatMap((sample) => sample.views),
+				answers: from.flatMap((sample) => sample.views.map(() => labels.indexOf(labelOf(sample)))),
 				labels: labels.length
 			}
 		})

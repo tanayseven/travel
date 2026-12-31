@@ -11,7 +11,7 @@
 
 	let { tripSlug, stops, onpick }: Props = $props();
 
-	/** At this score or more, the best match is right about 87% of the time. */
+	/** At this score or more, the best match is right about 84% of the time. */
 	const UNSURE = 0.3;
 
 	let dialog: HTMLDialogElement;

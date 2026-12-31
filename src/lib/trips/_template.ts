@@ -21,7 +21,11 @@ const trip: Trip = {
 					lng: 0,
 					description: 'What it is and why it is worth seeing.',
 					highlights: [{ name: 'Something to spot', detail: 'Where it is or what it shows.' }],
-					guide: ['The longer story, which is also read aloud.', 'A second paragraph.'],
+					facts: [{ name: 'Built', value: '1513' }],
+					guide: [
+						{ title: 'The first heading', text: 'The longer story, which is also read aloud.' },
+						{ title: 'The next heading', text: 'A second paragraph.' }
+					],
 					tip: 'Something practical.'
 				}
 			]

@@ -1,6 +1,6 @@
 // Generates the narration for every stop that has a guide. Only stops whose text or
 // pronunciations changed are read again. With --check, reports out-of-date audio and fails.
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
@@ -10,6 +10,8 @@ process.chdir(new URL('..', import.meta.url).pathname);
 
 const pronunciation = JSON.parse(readFileSync('scripts/pronunciation.json', 'utf8'));
 const generator = readFileSync('scripts/narrate.py', 'utf8');
+/** How many stops are recorded at the same time. Each uses several cores. */
+const PROCESSES = 2;
 const check = process.argv.includes('--check');
 
 const files = readdirSync('src/lib/trips').filter((f) => !/^(_|index\.|types\.)/.test(f));
@@ -60,15 +62,31 @@ if (check) {
 	process.exit(jobs.length ? 1 : 0);
 }
 
-if (jobs.length) {
-	const { status, stdout } = spawnSync('uv', ['run', '--script', 'scripts/narrate.py'], {
-		input: JSON.stringify(jobs),
-		stdio: ['pipe', 'pipe', 'inherit'],
-		maxBuffer: 64 * 1024 * 1024
+/** Records some of the jobs in a process of its own. */
+const record = (jobs) =>
+	new Promise((resolve, reject) => {
+		const child = spawn('uv', ['run', '--script', 'scripts/narrate.py'], {
+			stdio: ['pipe', 'pipe', 'inherit']
+		});
+		let output = '';
+		child.stdout.setEncoding('utf8').on('data', (text) => (output += text));
+		child.on('error', reject);
+		child.on('close', (code) => {
+			if (code) return reject(new Error(`narrate.py stopped with code ${code}`));
+			const starts = JSON.parse(output);
+			for (const job of jobs) job.save(starts[job.out]);
+			resolve();
+		});
+		child.stdin.end(JSON.stringify(jobs));
 	});
-	if (status !== 0) process.exit(status ?? 1);
-	const starts = JSON.parse(stdout);
-	for (const job of jobs) job.save(starts[job.out]);
+
+if (jobs.length) {
+	// Fetches the voice once, before the others need it.
+	const rest = existsSync('.cache/piper') ? jobs : jobs.slice(1);
+	if (rest !== jobs) await record(jobs.slice(0, 1));
+	const shares = Array.from({ length: Math.min(PROCESSES, rest.length) }, () => []);
+	rest.forEach((job, i) => shares[i % shares.length].push(job));
+	await Promise.all(shares.map(record));
 }
 
 for (const [path, manifest] of manifests) {

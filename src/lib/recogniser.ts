@@ -73,19 +73,29 @@ const RESIZED = 256;
 const MEAN = [0.485, 0.456, 0.406];
 const DEVIATION = [0.229, 0.224, 0.225];
 
-/** Cuts out the middle of the photo at the size and in the colour scale that the model expects. */
-async function pixelsOf(photo: Blob) {
+/**
+ * Two views of the photo at the size and in the colour scale that the model expects: its middle,
+ * and all of it squeezed into a square. scripts/learn-photos.mjs prepares its photos the same way.
+ */
+async function viewsOf(photo: Blob) {
 	const bitmap = await createImageBitmap(photo);
 	const canvas = document.createElement('canvas');
 	canvas.width = canvas.height = SIZE;
 	const context = canvas.getContext('2d', { willReadFrequently: true })!;
 	context.imageSmoothingQuality = 'high';
 	const scale = RESIZED / Math.min(bitmap.width, bitmap.height);
-	const [width, height] = [bitmap.width * scale, bitmap.height * scale];
-	context.drawImage(bitmap, (SIZE - width) / 2, (SIZE - height) / 2, width, height);
+	const views = [
+		[bitmap.width * scale, bitmap.height * scale],
+		[SIZE, SIZE]
+	].map(([width, height]) => {
+		context.drawImage(bitmap, (SIZE - width) / 2, (SIZE - height) / 2, width, height);
+		return pixelsOf(context.getImageData(0, 0, SIZE, SIZE).data);
+	});
 	bitmap.close();
+	return views;
+}
 
-	const { data } = context.getImageData(0, 0, SIZE, SIZE);
+function pixelsOf(data: Uint8ClampedArray) {
 	const area = SIZE * SIZE;
 	const pixels = new Float32Array(3 * area);
 	for (let i = 0; i < area; i++) {
@@ -102,22 +112,27 @@ export async function recognise(
 	tripSlug: string,
 	onprogress: (fraction: number) => void
 ): Promise<Match[]> {
-	const [{ labels, weights }, model, pixels, { Tensor }] = await Promise.all([
+	const [{ labels, weights }, model, views, { Tensor }] = await Promise.all([
 		learned[fileFor(tripSlug)](),
 		loadModel(onprogress),
-		pixelsOf(photo),
+		viewsOf(photo),
 		import('onnxruntime-web/wasm')
 	]);
-	const output = await model.run({ pixel_values: new Tensor('float32', pixels, [1, 3, SIZE, SIZE]) });
-	const { data, dims } = output.last_hidden_state;
-	// The first token describes the whole picture.
-	const features = (data as Float32Array).slice(0, dims[2]);
-	const norm = Math.hypot(...features);
+	// The average of what the model says about each view.
+	const features: number[] = [];
+	for (const pixels of views) {
+		const output = await model.run({ pixel_values: new Tensor('float32', pixels, [1, 3, SIZE, SIZE]) });
+		const { data, dims } = output.last_hidden_state;
+		// The first token describes the whole picture.
+		const first = (data as Float32Array).slice(0, dims[2]);
+		const norm = Math.hypot(...first);
+		first.forEach((x, i) => (features[i] = (features[i] ?? 0) + x / norm / views.length));
+	}
 
 	const table = new Float32Array(Uint8Array.from(atob(weights), (c) => c.charCodeAt(0)).buffer);
 	const width = features.length + 1;
 	const logits = labels.map((_, row) =>
-		features.reduce((sum, x, i) => sum + (x / norm) * table[row * width + i], table[row * width + width - 1])
+		features.reduce((sum, x, i) => sum + x * table[row * width + i], table[row * width + width - 1])
 	);
 	const highest = Math.max(...logits);
 	const odds = logits.map((x) => Math.exp(x - highest));

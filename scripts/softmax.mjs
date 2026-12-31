@@ -18,7 +18,7 @@ export function scores(table, features, into) {
 	return into;
 }
 
-function learn({ features, answers, labels }, { steps = 250, rate = 0.1, decay = 2e-4 } = {}) {
+function learn({ features, answers, labels }, { steps = 250, rate = 0.1, decay = 1e-4 } = {}) {
 	const width = features[0].length + 1;
 	const table = new Float32Array(labels * width);
 	const slope = new Float32Array(table.length);
@@ -29,7 +29,7 @@ function learn({ features, answers, labels }, { steps = 250, rate = 0.1, decay =
 	// Labels with many photos should not drown out those with few.
 	const counts = new Array(labels).fill(0);
 	for (const answer of answers) counts[answer]++;
-	const share = answers.map((answer) => 1 / Math.sqrt(counts[answer]));
+	const share = answers.map((answer) => counts[answer] ** -0.75);
 	const total = share.reduce((a, b) => a + b);
 
 	for (let step = 1; step <= steps; step++) {

@@ -41,20 +41,37 @@
 		</div>
 	{/if}
 
-	{#each stop.photos ?? [] as { file, width, height, caption, credit, source } (file)}
-		<figure>
-			<img
-				src={asset(`photos/${tripSlug}/${file}` as AssetPath)}
-				{width}
-				{height}
-				alt={caption}
-				loading="lazy"
-			/>
-			<figcaption>{caption} <a href={source}>{credit}, public domain</a></figcaption>
-		</figure>
-	{/each}
+	{#if stop.photos}
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex (lets the keyboard scroll it) -->
+		<div class={{ photos: true, several: stop.photos.length > 1 }} role="group" aria-label="Photos" tabindex={stop.photos.length > 1 ? 0 : undefined}>
+			{#each stop.photos as { file, width, height, caption, credit, source } (file)}
+				<figure>
+					<img
+						src={asset(`photos/${tripSlug}/${file}` as AssetPath)}
+						{width}
+						{height}
+						alt={caption}
+						loading="lazy"
+					/>
+					<figcaption>{caption} <a href={source}>{credit}, public domain</a></figcaption>
+				</figure>
+			{/each}
+		</div>
+	{/if}
 
-	{#each paragraphs as { kind, sentences }, i (i)}
+	{#if stop.facts}
+		<dl>
+			{#each stop.facts as { name, value } (name)}
+				<div>
+					<dt>{name}</dt>
+					<dd>{value}</dd>
+				</div>
+			{/each}
+		</dl>
+	{/if}
+
+	{#each paragraphs as { kind, title, sentences }, i (i)}
+		{#if title}<h3>{title}</h3>{/if}
 		<p class={kind}>
 			{#each sentences as { index, text } (index)}<span
 					class={{ reading: active && narrator.sentence === index }}>{text}</span
@@ -104,8 +121,26 @@
 		margin: 0 0 10px;
 		max-width: 65ch;
 	}
+	.photos {
+		margin-bottom: 14px;
+	}
+	.several {
+		display: flex;
+		gap: 10px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		padding-bottom: 6px;
+	}
 	figure {
-		margin: 0 0 14px;
+		margin: 0;
+	}
+	/* The edge of the next photo shows that there are more. */
+	.several figure {
+		flex: 0 0 88%;
+		scroll-snap-align: start;
+	}
+	.several img {
+		height: clamp(200px, 60vw, 340px);
 	}
 	img {
 		display: block;
@@ -123,6 +158,25 @@
 	}
 	figcaption a {
 		color: inherit;
+	}
+	dl {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+		gap: 10px 16px;
+		max-width: 65ch;
+		margin: 0 0 14px;
+		padding: 10px 12px;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+	}
+	dt {
+		color: var(--soft);
+		font-size: 13px;
+	}
+	dd {
+		margin: 0;
+		font-weight: 600;
+		line-height: 1.3;
 	}
 	h3 {
 		margin: 16px 0 8px;

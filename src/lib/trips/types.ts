@@ -3,6 +3,18 @@ export interface Highlight {
 	detail: string;
 }
 
+/** One part of the longer guide, with its own heading. */
+export interface GuideSection {
+	title: string;
+	text: string;
+}
+
+/** A detail shown "at a glance", such as when a place was built. */
+export interface Fact {
+	name: string;
+	value: string;
+}
+
 export interface Photo {
 	/** File name in static/photos/<trip slug>/. */
 	file: string;
@@ -31,8 +43,10 @@ export interface Stop {
 	closed?: number[];
 	/** A short summary, shown and read out first. */
 	description: string;
-	/** The longer guide, one entry per paragraph. It follows the description, so it need not repeat it. */
-	guide?: string[];
+	/** Shown at a glance, not read aloud. */
+	facts?: Fact[];
+	/** The longer guide. It follows the description, so it need not repeat it. The headings are not read aloud. */
+	guide?: GuideSection[];
 	/** What to look for, point by point. Shown but not read aloud. */
 	highlights?: Highlight[];
 	/** Only use photos that are in the public domain or CC0. */

@@ -27,13 +27,13 @@ The trip then appears on the home page and at `/trips/<slug>/`. Link to one day 
 
 `highlights` are the "What to see" points. `photos` live in `static/photos/<slug>/`; use only public domain or CC0 pictures, resized to about 1200 px, and record where each came from.
 
-Give each stop a `guide` for the longer text, then record it:
+Give each stop `facts` (the short "at a glance" list) and a `guide`: what a guide would say, as sections with a `title` and a `text`. Put modern photos first, since the first one is what people compare with what they see. Then record the text:
 
 ```sh
 mise run narrate
 ```
 
-This reads the description, guide and tip aloud with [Piper](https://github.com/OHF-Voice/piper1-gpl) and the `en_GB-cori-high` voice (public domain recordings), and writes the MP3s to `static/audio/` and the sentence timings to `src/lib/audio/`. Commit both. Only stops whose text changed are recorded again, and CI fails if a recording is out of date. The first run downloads the voice, about 115 MB. If a name is mispronounced, add its IPA to `scripts/pronunciation.json`.
+This reads the description, guide sections and tip aloud, but not the section titles, facts or highlights, with [Piper](https://github.com/OHF-Voice/piper1-gpl) and the `en_GB-cori-high` voice (public domain recordings), and writes the MP3s to `static/audio/` and the sentence timings to `src/lib/audio/`. Commit both. Only stops whose text changed are recorded again, and CI fails if a recording is out of date. The first run downloads the voice, about 115 MB. If a name is mispronounced, add its IPA to `scripts/pronunciation.json`.
 
 To offer other versions of a trip, add `plans`. Each plan reuses whole days or regroups existing stops with new times, and a stop can have its own `duration` and a `travel` line saying how to get there. Plans of the same length need a `transport` each. `_hampi-plans.ts` has plans for one to four days, on foot, by bicycle, by scooter and by auto. Readers switch between them on the trip page, and `?days=2&by=auto` links to one directly.
 
@@ -62,7 +62,7 @@ What it knows about a trip is in `src/lib/recognition/<slug>.json`; a trip witho
 node scripts/learn-photos.mjs <slug>
 ```
 
-This also prints how often each stop is recognised in photos by people it has not learned from. The reference photos are from Wikimedia Commons and are not published here; the list credits each one. Give each stop several photos, by different people.
+It learns from four cuts of each photo; the site compares the middle and the whole of the reader’s photo, so change `viewsOf` in `src/lib/recogniser.ts` and the script together. The script also prints how often each stop is recognised in photos by people it has not learned from. The reference photos are from Wikimedia Commons and are not published here; the list credits each one. Give each stop several photos, by different people.
 
 After upgrading `onnxruntime-web`, compress its runtime again, under the new version number:
 
