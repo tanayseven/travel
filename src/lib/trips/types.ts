@@ -15,6 +15,9 @@ export interface Fact {
 	value: string;
 }
 
+/** Creative Commons licences that allow use with a credit. */
+export type PhotoLicence = `CC ${'BY' | 'BY-SA'} ${'2.0' | '2.5' | '3.0' | '4.0'}`;
+
 export interface Photo {
 	/** File name in static/photos/<trip slug>/. */
 	file: string;
@@ -24,6 +27,8 @@ export interface Photo {
 	caption: string;
 	/** Photographer or source. */
 	credit: string;
+	/** Leave out for public domain and CC0 photos. */
+	licence?: PhotoLicence;
 	/** The page the photo came from, which states its licence. */
 	source: string;
 }
@@ -49,7 +54,7 @@ export interface Stop {
 	guide?: GuideSection[];
 	/** What to look for, point by point. Shown but not read aloud. */
 	highlights?: Highlight[];
-	/** Only use photos that are in the public domain or CC0. */
+	/** Only use photos that are in the public domain, CC0, CC BY or CC BY-SA. */
 	photos?: Photo[];
 	tip?: string;
 	/** How to reach the stop from the one before it, with distance and time. */

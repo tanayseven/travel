@@ -427,6 +427,26 @@ const hampi: Trip = {
 					],
 					photos: [
 						{
+							file: 'kadalekalu-ganesha-statue.jpg',
+							width: 1200,
+							height: 675,
+							caption: 'The Ganesha, seen through the sanctum door.',
+							credit: 'Ajitparthan',
+							licence: 'CC BY-SA 3.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Kadalekalu_Ganesa,_Hampi.JPG'
+						},
+						{
+							file: 'kadalekalu-ganesha-hall.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The open hall, with its tall carved pillars.',
+							credit: 'Shagil Muzhappilangad',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Group_of_monuments_at_Hampi_by_Shagil_Kannur_(45).jpg'
+						},
+						{
 							file: 'kadalekalu-ganesha-hall-1856.jpg',
 							width: 960,
 							height: 720,
@@ -499,6 +519,36 @@ const hampi: Trip = {
 						}
 					],
 					photos: [
+						{
+							file: 'krishna-temple-and-krishna-bazaar-court.jpg',
+							width: 1200,
+							height: 900,
+							caption: 'The main temple in its court.',
+							credit: 'Ms Sarah Welch',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:16th-century_Bala_Krishna_temple,_Kamalapura_Hampi_Hindu_monuments_Karnataka_2.jpg'
+						},
+						{
+							file: 'krishna-temple-and-krishna-bazaar-tank-pavilion.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The pavilion in the stepped tank at Krishna Bazaar.',
+							credit: 'Ingo Mehling',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Hampi_Water_Tank_Pavilion.jpg'
+						},
+						{
+							file: 'krishna-temple-and-krishna-bazaar-elephant.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'A stone elephant beside the steps to the hall.',
+							credit: 'Ingo Mehling',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Hampi_-_Krishna_Temple_-_Mandapa_Elephant_-_2.jpg'
+						},
 						{
 							file: 'krishna-temple-and-krishna-bazaar-gateway-1868.jpg',
 							width: 833,
@@ -704,7 +754,39 @@ const hampi: Trip = {
 							detail: 'Worn plaster figure on the north side of the Chandikeshwara tower.'
 						}
 					],
-					tip: 'Most visitors drive straight past both. Watch for traffic when you cross, as the road bends sharply between them.'
+					tip: 'Most visitors drive straight past both. Watch for traffic when you cross, as the road bends sharply between them.',
+					photos: [
+						{
+							file: 'uddana-virabhadra-and-chandikeshwara-chandikeshwara.jpg',
+							width: 1200,
+							height: 900,
+							caption: 'The Chandikeshwara temple, across the road from Uddana Virabhadra.',
+							credit: 'Rohit14400',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Chandikesvara_Temple_opposite_to_Uddana_Veerabhadra_Temple.jpg'
+						},
+						{
+							file: 'uddana-virabhadra-and-chandikeshwara-court.jpg',
+							width: 851,
+							height: 1200,
+							caption: 'The court of the Uddana Virabhadra temple, with its tall lamp pillar.',
+							credit: 'Ingo Mehling',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Hampi_-_Uddana_Veerabhadra_Temple_-_Court.jpg'
+						},
+						{
+							file: 'uddana-virabhadra-and-chandikeshwara-nandis.jpg',
+							width: 1200,
+							height: 803,
+							caption: 'Three Nandis in the court, still marked in worship.',
+							credit: 'Ingo Mehling',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Hampi_-_Uddana_Veerabhadra_Temple_-_Cows.jpg'
+						}
+					]
 				},
 				{
 					id: 'sister-stones',
@@ -894,7 +976,39 @@ const hampi: Trip = {
 							detail: 'Stone ramps near the temple, for boarding the festival chariot.'
 						}
 					],
-					tip: 'Usually near-empty in the morning. Carry a small torch for the dark inner rooms.'
+					tip: 'Usually near-empty in the morning. Carry a small torch for the dark inner rooms.',
+					photos: [
+						{
+							file: 'achyutaraya-temple-and-sule-bazaar-gateway.jpg',
+							width: 1200,
+							height: 804,
+							caption: 'One of the two gateways on the way into the temple.',
+							credit: 'Ingo Mehling',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Achyutaraya_Temple_-_Entrance_Gopuram_-_2.jpg'
+						},
+						{
+							file: 'achyutaraya-temple-and-sule-bazaar-from-above.jpg',
+							width: 1200,
+							height: 675,
+							caption: 'The whole temple from above, with its two walled courts.',
+							credit: 'Schüler1000',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Achyutaraya_(Triuvengalantha)_Temple_-Hampi_-Karnataka_-20181016130231.jpg'
+						},
+						{
+							file: 'achyutaraya-temple-and-sule-bazaar-tank.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The stepped tank beside the bazaar, with its small island pavilion.',
+							credit: 'iMahesh',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Temple_tank_to_South_West_of_the_Achyutaraya_complex.jpg'
+						}
+					]
 				},
 				{
 					id: 'kodandarama-temple-and-chakratirtha',
@@ -946,7 +1060,29 @@ const hampi: Trip = {
 						{ name: 'Lamp pillar', detail: 'A stone column for lamps, under the tree in front of the temple.' },
 						{ name: 'The monkey figure', detail: 'Said by many to be Sugriva, not Hanuman.' }
 					],
-					tip: 'The riverside carvings are not signposted; ask a guide or local.'
+					tip: 'The riverside carvings are not signposted; ask a guide or local.',
+					photos: [
+						{
+							file: 'kodandarama-temple-and-chakratirtha-riverbank.jpg',
+							width: 1200,
+							height: 797,
+							caption: 'The riverbank at Chakratirtha, with the long pillared walk behind.',
+							credit: 'Aleksandr Zykov',
+							licence: 'CC BY-SA 2.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Hampi,_India_(21011546188).jpg'
+						},
+						{
+							file: 'kodandarama-temple-and-chakratirtha-river-pavilion.jpg',
+							width: 1200,
+							height: 795,
+							caption: 'A pavilion among the boulders on the water’s edge near Chakratirtha.',
+							credit: 'Ashwin Kumar',
+							licence: 'CC BY-SA 2.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Hampi_Ruins_(20198164885).jpg'
+						}
+					]
 				},
 				{
 					id: 'coracle-ride',
@@ -1061,6 +1197,16 @@ const hampi: Trip = {
 					],
 					photos: [
 						{
+							file: 'yantrodharaka-anjaneya-riverside-walk.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The stone path and pillared walk by the river, near the shrine.',
+							credit: 'iMahesh',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Mandapa_at_Sri_Yantrodharaka_Hanuman_Temple,_Hampi.jpg'
+						},
+						{
 							file: 'yantrodharaka-anjaneya-hanuman-1945.jpg',
 							width: 500,
 							height: 500,
@@ -1124,7 +1270,39 @@ const hampi: Trip = {
 						{ name: 'Unfinished gateway', detail: 'Plain blocks show where the carvers never finished.' },
 						{ name: 'Red and white stripes', detail: 'Painted on the rocks to mark the cave as holy.' }
 					],
-					tip: 'All along the riverside trail.'
+					tip: 'All along the riverside trail.',
+					photos: [
+						{
+							file: 'varaha-temple-sugrivas-cave-sita-saragu-gateway.jpg',
+							width: 1200,
+							height: 801,
+							caption: 'The entrance tower of the Varaha Temple.',
+							credit: 'Rohit14400',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Varaha_Temple_(Entrance_tower),_Hampi.jpg'
+						},
+						{
+							file: 'varaha-temple-sugrivas-cave-sita-saragu-hall.jpg',
+							width: 1200,
+							height: 801,
+							caption: 'The hall and sanctum inside the Varaha Temple’s court.',
+							credit: 'Rohit14400',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Varaha_Temple_(Rectangular_sanctum),_Hampi.jpg'
+						},
+						{
+							file: 'varaha-temple-sugrivas-cave-sita-saragu-sugrivas-cave.jpg',
+							width: 621,
+							height: 576,
+							caption: 'Sugriva’s Cave, with the streaks on its rock face.',
+							credit: 'Dr Murali Mohan Gurram',
+							licence: 'CC BY-SA 3.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:SUGREEVA%27S_CAVE-Hampi-Dr._Murali_Mohan_Gurram_(1).jpg'
+						}
+					]
 				},
 				{
 					id: 'old-bridge-pillars-and-purandara-mandapa',
@@ -1176,6 +1354,26 @@ const hampi: Trip = {
 						{ name: 'Rocky islands', detail: 'The builders used them to shorten the crossing.' }
 					],
 					photos: [
+						{
+							file: 'old-bridge-pillars-and-purandara-mandapa-bridge-pillars.jpg',
+							width: 1024,
+							height: 682,
+							caption: 'What is left of the old bridge’s stone pillars.',
+							credit: 'Robert Helvie',
+							licence: 'CC BY-SA 3.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Virupapuragaddi,_Karnataka,_India_-_panoramio.jpg'
+						},
+						{
+							file: 'old-bridge-pillars-and-purandara-mandapa-purandara-mandapa.jpg',
+							width: 1200,
+							height: 900,
+							caption: 'Purandara Mandapa, with the river high around it.',
+							credit: 'Dr Murali Mohan Gurram',
+							licence: 'CC BY-SA 3.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:PURANDARADASA_MANTAPA-Hampi-Dr._Murali_Mohan_Gurram_(1).jpg'
+						},
 						{
 							file: 'old-bridge-pillars-and-purandara-mandapa-bridge-1856.jpg',
 							width: 960,
@@ -1506,7 +1704,29 @@ const hampi: Trip = {
 						{ name: 'Guards’ pavilion', detail: 'On the gate’s upper floor, with plaster arches.' },
 						{ name: 'Hanuman shrine', detail: 'On the northern side of the gate.' }
 					],
-					tip: 'Optional; then take an auto to the Zenana Enclosure on the same ticket.'
+					tip: 'Optional; then take an auto to the Zenana Enclosure on the same ticket.',
+					photos: [
+						{
+							file: 'talarigatta-gate-and-gejjala-mandapa-gate.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'Talarigatta Gate, with the road still running through it.',
+							credit: 'Apoorva Ramesh',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Entrance_to_Historical_World_of_Hampi.jpg'
+						},
+						{
+							file: 'talarigatta-gate-and-gejjala-mandapa-gejjala-mandapa.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'Gejjala Mandapa, on the way to Vittala Temple.',
+							credit: 'iMahesh',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Gejjala_Mandapa_on_the_way_to_Vitthala_temple_(04).jpg'
+						}
+					]
 				}
 			]
 		},
@@ -1568,7 +1788,39 @@ const hampi: Trip = {
 							detail: 'An ornate hall outside the wall, with the stone slab of 1513.'
 						}
 					],
-					tip: 'Cool and quiet early in the morning.'
+					tip: 'Cool and quiet early in the morning.',
+					photos: [
+						{
+							file: 'underground-shiva-temple-entrance.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The gateway, down the steps from the garden.',
+							credit: 'iMahesh',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Galigopura_of_Underground_Shiva_Temple.jpg'
+						},
+						{
+							file: 'underground-shiva-temple-flooded-hall.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The pillared hall, often standing in water.',
+							credit: 'Rupeshsarkar',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Prasanna_Virupaksha_Temple_in_Hampi_-_Rupesh_Sarkar_-_1.jpg'
+						},
+						{
+							file: 'underground-shiva-temple-roof-level.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The temple from the side, with its roof close to the ground.',
+							credit: 'iMahesh',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Perspective_view_of_Underground_Shiva_Temple.jpg'
+						}
+					]
 				},
 				{
 					id: 'hazara-rama-temple',
@@ -1626,6 +1878,46 @@ const hampi: Trip = {
 						}
 					],
 					photos: [
+						{
+							file: 'hazara-rama-temple-temple.jpg',
+							width: 1200,
+							height: 801,
+							caption: 'The main temple, with the smaller shrine on the left.',
+							credit: 'Rohit14400',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Hazara_Rama_Temple_,_Hampi.jpg'
+						},
+						{
+							file: 'hazara-rama-temple-ramayana-panels.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'Scenes from the Ramayana on the temple wall.',
+							credit: 'Jean-Pierre Dalbéra',
+							licence: 'CC BY 2.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:(12)_Stone_bas_relief_Ramayana_carvings_at_the_Hindu_temple_Hazara_Rama_Vishnu_Avatars_Hampi_Karnataka_India_2014.jpg'
+						},
+						{
+							file: 'hazara-rama-temple-black-pillars.jpg',
+							width: 1200,
+							height: 900,
+							caption: 'The polished black pillars inside the hall.',
+							credit: 'Ms Sarah Welch',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:15th_century_Hazara_Rama_temple_square_mandapa_with_four_pillars,_Hampi_Hindu_monuments_Karnataka_2.jpg'
+						},
+						{
+							file: 'hazara-rama-temple-outer-wall.jpg',
+							width: 1200,
+							height: 900,
+							caption: 'Rows of carvings on the outer wall, with elephants at the bottom.',
+							credit: 'Ms Sarah Welch',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:15th_century_Hazara_Rama_temple_outer_wall_with_Maha_Ramanavami_procession,_Hampi_Hindu_monuments_Karnataka_2.jpg'
+						},
 						{
 							file: 'hazara-rama-temple-shrine-1856.jpg',
 							width: 960,
@@ -1775,7 +2067,39 @@ const hampi: Trip = {
 						{ name: 'Water inlet', detail: 'A stone channel on the east side that filled the pool.' },
 						{ name: 'Lost pavilion', detail: 'Marks of four pillars near the centre of the pool.' }
 					],
-					tip: 'The small Chandrashekhara temple next door is almost always empty.'
+					tip: 'The small Chandrashekhara temple next door is almost always empty.',
+					photos: [
+						{
+							file: 'queens-bath-outside.jpg',
+							width: 1200,
+							height: 796,
+							caption: 'The plain outside wall of the Queen’s Bath.',
+							credit: 'Jean-Pierre Dalbéra',
+							licence: 'CC BY 2.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Le_bain_de_la_Reine_(Hampi,_Inde)_(14296042492).jpg'
+						},
+						{
+							file: 'queens-bath-balconies.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The balconies over the empty pool.',
+							credit: 'Rajeshodayanchal',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Group_of_monuments_at_Hampi_karnataka-35.jpg'
+						},
+						{
+							file: 'queens-bath-pool.jpg',
+							width: 1200,
+							height: 900,
+							caption: 'Inside, where arches and balconies look down on the pool.',
+							credit: 'Vinayaraj',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Hampi_Queen%27s_Bath_-_hamvrvb102k22_(10).jpg'
+						}
+					]
 				},
 				{
 					id: 'octagonal-bath-bhimas-gate-ganigitti-jain-temple',
@@ -1828,7 +2152,39 @@ const hampi: Trip = {
 						{ name: 'Doorway figure', detail: 'A seated Jain teacher under three umbrellas.' },
 						{ name: 'Corbelled arch', detail: 'Granite layers that reach towards each other at Bhima’s Gate.' }
 					],
-					tip: 'Three quiet stops on the road to Kamalapura.'
+					tip: 'Three quiet stops on the road to Kamalapura.',
+					photos: [
+						{
+							file: 'octagonal-bath-bhimas-gate-ganigitti-jain-temple-octagonal-bath.jpg',
+							width: 1200,
+							height: 675,
+							caption: 'The Octagonal Bath, with its platform in the middle.',
+							credit: 'iMahesh',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Octagonal_Bath_during_sunset_(02).jpg'
+						},
+						{
+							file: 'octagonal-bath-bhimas-gate-ganigitti-jain-temple-bhimas-gate.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'Bhima’s Gate.',
+							credit: 'Rupeshsarkar',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Bhima%27s_Gate_at_Hampi_-_Rupesh_Sarkar_-_6.jpg'
+						},
+						{
+							file: 'octagonal-bath-bhimas-gate-ganigitti-jain-temple-jain-temple.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The front of the Ganigitti Jain Temple.',
+							credit: 'iMahesh',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Flat_elevation_of_Ganagitti_Sri_Jaina_Basadi.jpg'
+						}
+					]
 				},
 				{
 					id: 'archaeological-museum-kamalapura',
@@ -1935,6 +2291,36 @@ const hampi: Trip = {
 						{ name: 'Stone yalis', detail: 'Lion-like beasts beside the steps and on the pillars.' }
 					],
 					photos: [
+						{
+							file: 'pattabhirama-temple-gopuram.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The east gopuram from inside the court.',
+							credit: 'Aravindreddy.d',
+							licence: 'CC BY-SA 3.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Pattabhirama_Temple_Gopuram.JPG'
+						},
+						{
+							file: 'pattabhirama-temple-main-temple.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The main temple in its wide paved court.',
+							credit: 'Dineshkannambadi',
+							licence: 'CC BY-SA 3.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Pattabhirama_temple_in_Hampi_1.JPG'
+						},
+						{
+							file: 'pattabhirama-temple-pavilion.jpg',
+							width: 1200,
+							height: 900,
+							caption: 'The tall pillared pavilion outside the temple.',
+							credit: 'Sakthibalan',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Pattabhirama_Temple_12_Pillared_Mandapam_closeup_side_view_1.jpg'
+						},
 						{
 							file: 'pattabhirama-temple-gopuram-1856.jpg',
 							width: 960,
@@ -2092,7 +2478,49 @@ const hampi: Trip = {
 						{ name: 'Sunset', detail: 'West over the ruined city.' },
 						{ name: 'Eclipse carving', detail: 'Two serpents moving towards the sun or moon.' }
 					],
-					tip: 'Climb the boulders behind for a peaceful sunset.'
+					tip: 'Climb the boulders behind for a peaceful sunset.',
+					photos: [
+						{
+							file: 'malyavanta-raghunatha-gopuram.jpg',
+							width: 800,
+							height: 1200,
+							caption: 'The southern gopuram of the temple.',
+							credit: 'Arian Zwegers',
+							licence: 'CC BY 2.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Hampi,_Malyavanta_Raghunatha_Temple,_southern_gopuram_(9881325306).jpg'
+						},
+						{
+							file: 'malyavanta-raghunatha-boulder-shrine.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'The small tower on top of the boulder that the shrine is built around.',
+							credit: 'Dineshkannambadi',
+							licence: 'CC BY-SA 3.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Monolithic_tower_over_shrine_at_Raghunatha_temple_in_Hampi.JPG'
+						},
+						{
+							file: 'malyavanta-raghunatha-hall.jpg',
+							width: 1200,
+							height: 800,
+							caption: 'Carved pillars inside the temple’s hall.',
+							credit: 'Rupeshsarkar',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Malyavanta_Raghunatha_Temple_in_Hampi_-_Rupesh_Sarkar_-_17.jpg'
+						},
+						{
+							file: 'malyavanta-raghunatha-cleft.jpg',
+							width: 900,
+							height: 1200,
+							caption: 'The natural cleft in the rock on the hilltop.',
+							credit: 'Rajusahu1989',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Malyavanta_Raghunatha_Hills_hampi_Karnatka_IMG_20190901_165804.jpg'
+						}
+					]
 				}
 			]
 		},
@@ -2422,7 +2850,29 @@ const hampi: Trip = {
 						{ name: 'Sunset colours', detail: 'The rocks glow orange and are mirrored in the lake.' },
 						{ name: 'The long bank', detail: 'The man-made edge that holds back the water.' }
 					],
-					tip: 'Do not swim or cliff-jump; there have been drownings. Leave before dark.'
+					tip: 'Do not swim or cliff-jump; there have been drownings. Leave before dark.',
+					photos: [
+						{
+							file: 'sanapur-lake-boulder.jpg',
+							width: 1200,
+							height: 900,
+							caption: 'A boulder on the shore of Sanapur Lake.',
+							credit: 'Christopher Soghoian',
+							licence: 'CC BY-SA 2.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:Sanapur_lake,_Hampi.jpg'
+						},
+						{
+							file: 'sanapur-lake-embankment.jpg',
+							width: 1200,
+							height: 583,
+							caption: 'The reservoir and its embankment.',
+							credit: 'VasuVR',
+							licence: 'CC BY-SA 4.0',
+							source:
+								'https://commons.wikimedia.org/wiki/File:HBPA_S_03131301_Sanapur_lake_reservoir_1.jpg'
+						}
+					]
 				}
 			]
 		}

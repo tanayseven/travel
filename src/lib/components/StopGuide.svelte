@@ -4,7 +4,7 @@
 	import { onDestroy } from 'svelte';
 	import { paragraphsOf } from '#lib/narration.ts';
 	import { narrator } from '#lib/narrator.svelte.ts';
-	import type { PlacedStop } from '#lib/trips/types.ts';
+	import type { PhotoLicence, PlacedStop } from '#lib/trips/types.ts';
 
 	interface Props {
 		tripSlug: string;
@@ -18,6 +18,12 @@
 
 	const paragraphs = $derived(paragraphsOf(stop));
 	const active = $derived(narrator.stopId === stop.id);
+
+	/** "CC BY-SA 4.0" is described at creativecommons.org/licenses/by-sa/4.0/. */
+	function licencePage(licence: PhotoLicence) {
+		const [, kind, version] = licence.toLowerCase().split(' ');
+		return `https://creativecommons.org/licenses/${kind}/${version}/`;
+	}
 
 	const id = $props.id();
 
@@ -44,7 +50,7 @@
 	{#if stop.photos}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex (lets the keyboard scroll it) -->
 		<div class={{ photos: true, several: stop.photos.length > 1 }} role="group" aria-label="Photos" tabindex={stop.photos.length > 1 ? 0 : undefined}>
-			{#each stop.photos as { file, width, height, caption, credit, source } (file)}
+			{#each stop.photos as { file, width, height, caption, credit, licence, source } (file)}
 				<figure>
 					<img
 						src={asset(`photos/${tripSlug}/${file}` as AssetPath)}
@@ -53,7 +59,14 @@
 						alt={caption}
 						loading="lazy"
 					/>
-					<figcaption>{caption} <a href={source}>{credit}, public domain</a></figcaption>
+					<figcaption>
+						{caption}
+						{#if licence}
+							Photo: <a href={source}>{credit}</a>, <a href={licencePage(licence)}>{licence}</a>, resized
+						{:else}
+							<a href={source}>{credit}, public domain</a>
+						{/if}
+					</figcaption>
 				</figure>
 			{/each}
 		</div>
