@@ -218,7 +218,10 @@ function timeDay(router: Router, stops: Stop[], day: Day, pace: Pace, lunchBefor
 		if (!placed.length) {
 			if (sunrise) clock = sunrise - leg.minutes;
 			// Early risers need breakfast later on.
-			else hadBreakfast = true;
+			else {
+				hadBreakfast = true;
+				if (hours) clock = Math.max(clock, hours[0] - leg.minutes);
+			}
 		} else if (!hadBreakfast && clock >= 7 * 60 + 45) {
 			hadBreakfast = true;
 			clock += meals.breakfast;
@@ -378,6 +381,17 @@ export function addStop(
 	});
 	return best!;
 }
+
+/** Returns a stop that was taken out to the place that it had in an earlier plan. */
+export function putBack(choice: Choice, earlier: Choice, id: string): Choice {
+	const day = earlier.findIndex((ids) => ids.includes(id));
+	const ahead = earlier[day].slice(0, earlier[day].indexOf(id));
+	const position = choice[day].findLastIndex((other) => ahead.includes(other)) + 1;
+	return choice.with(day, choice[day].toSpliced(position, 0, id));
+}
+
+export const sameChoice = (a: Choice, b: Choice) =>
+	a.length === b.length && a.every((ids, day) => ids.join() === b[day].join());
 
 export const choiceOf = (plan: Plan): Choice => plan.days.map((day) => day.stops.map(({ id }) => id));
 

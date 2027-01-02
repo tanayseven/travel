@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addStop, choiceOf, schedule, startingChoice } from '../src/lib/schedule.ts';
+import { addStop, choiceOf, putBack, schedule, startingChoice } from '../src/lib/schedule.ts';
 import { clockOf, dateOf, dayName, weekdaysOf } from '../src/lib/time.ts';
 import { plansFor } from '../src/lib/plans.ts';
 import hampi from '../src/lib/trips/hampi.ts';
@@ -56,6 +56,28 @@ test('adding a stop and removing it again restores the plan', () => {
 	assert.deepEqual(choice.map((ids) => ids.filter((id) => id !== 'pattabhirama-temple')), before);
 });
 
+test('a stop that is unticked and ticked again returns to its place', () => {
+	const before = choiceOf(planFor(2, 'auto'));
+	for (const id of before.flat()) {
+		const without = before.map((ids) => ids.filter((other) => other !== id));
+		assert.deepEqual(putBack(without, before, id), before);
+	}
+	// Still works when the stops around it have gone too.
+	assert.deepEqual(putBack([['c']], [['a', 'b', 'c']], 'b'), [['b', 'c']]);
+	assert.deepEqual(putBack([[]], [['a', 'b']], 'b'), [['b']]);
+});
+
+test('a plan can be emptied and started again', () => {
+	const plan = planFor(1, 'auto');
+	const { days, reports } = schedule(hampi, plan, [[]], 'packed');
+	assert.deepEqual([days[0].stops, reports[0].warnings], [[], []]);
+	const first = addStop(hampi, plan, [[]], 'packed', vittala).choice;
+	assert.deepEqual(first, [[vittala]]);
+	// The day starts when the first place opens.
+	const report = schedule(hampi, plan, first, 'packed');
+	assert.deepEqual([report.days[0].stops[0].time, report.reports[0].warnings], ['8:30 am', []]);
+});
+
 test('unknown stops are ignored', () => {
 	const plan = planFor(1, 'auto');
 	const { days } = schedule(hampi, plan, [['no-such-stop', vittala]], 'relaxed');
@@ -71,7 +93,7 @@ test('warns about finishing after dark', () => {
 });
 
 test('warns about places that are closed', () => {
-	assert.match(warningsFor('auto', [vittala]), /opens at 8:30 am/);
+	assert.match(warningsFor('auto', ['sasivekalu-ganesha', vittala]), /opens at 8:30 am/);
 	const fullDay = choiceOf(planFor(1, 'auto'))[0];
 	assert.match(warningsFor('auto', [...fullDay, 'archaeological-museum-kamalapura']), /closes at/);
 });

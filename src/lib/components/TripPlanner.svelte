@@ -6,7 +6,7 @@
 	import { narrator } from '#lib/narrator.svelte.ts';
 	import { placedStops, plansFor } from '#lib/trips/index.ts';
 	import type { PlacedStop, Plan, Trip } from '#lib/trips/types.ts';
-	import { addStop, choiceOf, schedule, startingChoice, type Choice, type Pace } from '#lib/schedule.ts';
+	import { addStop, choiceOf, sameChoice, schedule, startingChoice, type Choice, type Pace } from '#lib/schedule.ts';
 	import { dateOf, dayName, weekdaysOf } from '#lib/time.ts';
 	import {
 		loadChoices,
@@ -54,7 +54,8 @@
 	let setAside = $state(false);
 	const kind = $derived(`${plan.days.length}-${plan.transport?.id}-${pace}`);
 	const own = $derived(setAside ? undefined : choices[kind]);
-	const choice = $derived(own ?? (trip.rules ? startingChoice(trip, plan, pace) : choiceOf(plan)));
+	const prepared = $derived(trip.rules ? startingChoice(trip, plan, pace) : choiceOf(plan));
+	const choice = $derived(own ?? prepared);
 	/** Prepared plans are shown as written. Anything else is timed here. */
 	const scheduled = $derived(
 		trip.rules && (own || pace === 'packed') ? schedule(trip, plan, choice, pace) : undefined
@@ -163,7 +164,7 @@
 	function saveChoice(next: Choice | undefined) {
 		setAside = false;
 		const { [kind]: _, ...others } = choices;
-		choices = next ? { ...others, [kind]: next } : others;
+		choices = next && !sameChoice(next, prepared) ? { ...others, [kind]: next } : others;
 		saveChoices(trip.slug, choices);
 	}
 
@@ -200,10 +201,10 @@
 
 	/** Opens the stop that a photo was matched to, at the highlight if there is one. */
 	async function openMatch(stopId: string, highlight?: string) {
+		editing = false;
 		// The reader may have removed the stop: then show the prepared plan.
 		if (!stops.some((stop) => stop.id === stopId)) {
 			setAside = true;
-			editing = false;
 			pace = 'relaxed';
 		}
 		const has = (option: Plan) => placedStops(option.days).some((stop) => stop.id === stopId);
@@ -384,34 +385,39 @@
 				</ul>
 			{/if}
 		</div>
-		<ol>
-			{#each visible as stop (stop.id)}
-				<StopCard
-					tripSlug={trip.slug}
-					{stop}
-					recorded={!!recordingFor(trip.slug, stop.id)}
-					showDay={day === 0}
-					date={dates[stop.day - 1]}
-					open={selected === stop.id}
-					spotted={selected === stop.id ? spotted : undefined}
-					visited={visited.has(stop.id)}
-					ontoggle={() => toggleSelected(stop.id)}
-					onvisit={() => toggleVisited(stop.id)}
-					onlisten={() => listen(stop)}
-					edit={editing
-						? {
-								days: days.length,
-								onremove: () => removeStop(stop.id),
-								onmove: (to) => moveStop(stop.id, to)
-							}
-						: undefined}
-				/>
-			{:else}
-				<li class="empty">{hiddenOnly ? 'No hidden spots here.' : 'No stops yet.'}</li>
-			{/each}
-		</ol>
 		{#if editing}
-			<PlanEditor {trip} {plan} {choice} {pace} onadd={saveChoice} />
+			{#key kind}
+				<PlanEditor
+					{trip}
+					{plan}
+					{choice}
+					{pace}
+					{stops}
+					onchange={saveChoice}
+					onremove={removeStop}
+					onmove={moveStop}
+				/>
+			{/key}
+		{:else}
+			<ol>
+				{#each visible as stop (stop.id)}
+					<StopCard
+						tripSlug={trip.slug}
+						{stop}
+						recorded={!!recordingFor(trip.slug, stop.id)}
+						showDay={day === 0}
+						date={dates[stop.day - 1]}
+						open={selected === stop.id}
+						spotted={selected === stop.id ? spotted : undefined}
+						visited={visited.has(stop.id)}
+						ontoggle={() => toggleSelected(stop.id)}
+						onvisit={() => toggleVisited(stop.id)}
+						onlisten={() => listen(stop)}
+					/>
+				{:else}
+					<li class="empty">{hiddenOnly ? 'No hidden spots here.' : 'No stops yet.'}</li>
+				{/each}
+			</ol>
 		{/if}
 	</section>
 </main>

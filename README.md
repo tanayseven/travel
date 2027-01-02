@@ -43,7 +43,7 @@ Give a stop `closed` weekdays, such as `[5]` for Fridays. Its card then says so.
 
 ## Pace and own stops
 
-A trip with `rules` gets a pace switch and a "Customize stops" button. `src/lib/schedule.ts` works out times, distances, costs and warnings in the browser. `_hampi-rules.ts` holds what it needs: short visit lengths, opening hours, parking, ferries, costs and the order in which packed days add stops. A packed plan can also have its own list in `packed`, as the one-day auto plan does. Relaxed plans are shown as written until the reader changes them.
+A trip with `rules` gets a pace switch and a "Customize stops" button, which opens a checklist of every stop. `src/lib/schedule.ts` works out times, distances, costs and warnings in the browser. `_hampi-rules.ts` holds what it needs: short visit lengths, opening hours, parking, ferries, costs and the order in which packed days add stops. A packed plan can also have its own list in `packed`, as the one-day auto plan does. Relaxed plans are shown as written until the reader changes them.
 
 Distances are measured beforehand. After adding or moving a stop, update `scripts/route-points/<slug>.json` and run:
 
