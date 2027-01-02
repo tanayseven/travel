@@ -28,8 +28,11 @@ for (const plan of plans) {
 	});
 }
 
-test('a packed day by auto has at least 18 stops', () => {
-	assert.ok(startingChoice(hampi, planFor(1, 'auto'), 'packed').flat().length >= 18);
+test('a packed day by auto has 22 stops and ends before dark', () => {
+	const plan = planFor(1, 'auto');
+	const choice = startingChoice(hampi, plan, 'packed');
+	assert.equal(choice.flat().length, 22);
+	assert.ok(schedule(hampi, plan, choice, 'packed').reports[0].end <= hampi.rules.sunset);
 });
 
 for (const by of ['bicycle', 'scooter', 'auto']) {

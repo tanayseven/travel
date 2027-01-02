@@ -100,6 +100,37 @@ export const hampiRules: Rules = {
 		'sanapur-lake',
 		'anjanadri-hill'
 	],
+	packed: {
+		// One day: along the river to Vittala on foot, then back through the royal centre by auto.
+		auto: [
+			[
+				[
+					'hemakuta-hill',
+					'virupaksha-temple',
+					'hampi-bazaar-and-nandi-monolith',
+					'achyutaraya-temple-and-sule-bazaar',
+					'yantrodharaka-anjaneya',
+					'old-bridge-pillars-and-purandara-mandapa',
+					'kings-balance',
+					'vittala-temple-and-the-stone-chariot',
+					'vittala-bazaar-and-tank',
+					'talarigatta-gate-and-gejjala-mandapa',
+					'queens-bath',
+					'royal-enclosure-and-mahanavami-dibba',
+					'lotus-mahal-and-elephant-stables',
+					'underground-shiva-temple',
+					'hazara-rama-temple',
+					'krishna-temple-and-krishna-bazaar',
+					'kadalekalu-ganesha',
+					'lakshmi-narasimha',
+					'badavilinga',
+					'sister-stones',
+					'sasivekalu-ganesha',
+					'uddana-virabhadra-and-chandikeshwara'
+				]
+			]
+		]
+	},
 	costs: {
 		bicycle: {
 			short: 'bicycle about ₹100–250 a day',

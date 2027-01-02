@@ -385,7 +385,9 @@ export const choiceOf = (plan: Plan): Choice => plan.days.map((day) => day.stops
 export function startingChoice(trip: Trip, plan: Plan, pace: Pace): Choice {
 	const prepared = choiceOf(plan);
 	if (pace === 'relaxed') return prepared;
-	const { fill, stops } = trip.rules!;
+	const { fill, stops, packed } = trip.rules!;
+	const ready = packed?.[plan.transport?.id ?? '']?.find((days) => days.length === prepared.length);
+	if (ready) return ready;
 	const crosses = prepared.flat().some((id) => stops[id].across);
 	return fill.reduce((choice, id) => {
 		if (choice.flat().includes(id) || (stops[id].across && !crosses)) return choice;

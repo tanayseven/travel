@@ -166,5 +166,7 @@ export interface Rules {
 	stops: Record<string, StopFacts>;
 	/** The order in which packed days try to fit in more stops. */
 	fill: string[];
+	/** Packed plans with an order of their own, by transport id. Others are filled from the relaxed plan. */
+	packed?: Record<string, string[][][]>;
 	costs: Record<string, Costs>;
 }
